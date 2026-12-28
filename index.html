@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0e2a52">
+  <meta name="theme-color" content="#0b2447">
   <meta name="description" content="DIRI（Domain Integrity Research Initiative）は、失効ドメインの再取得・転用によるリンク先の変化を公開情報で調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。">
   <title>DIRI — Domain Integrity Research Initiative</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -16,18 +16,21 @@
     :root {
       --ink: #17233a;
       --muted: #3f4d63;
-      --navy: #0e2a52;
+      --navy: #0b2447;
+      --navy-2: #123a6e;
       --link: #0a4d9e;
       --accent: #1d5fb8;
+      --sky: #9ec5f5;
       --tint: #edf3fa;
-      --border: #a9bed6;
-      --focus: #b26a00;
+      --tint-2: #f6f9fd;
+      --border: #b9cadd;
+      --focus: #9a5b00;
+      --focus-on-dark: #ffc266;
+      --radius: 1rem;
+      --shadow: 0 0.35rem 1.4rem rgba(11, 36, 71, 0.09);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-    }
     body {
       margin: 0;
       background: #ffffff;
@@ -42,90 +45,248 @@
       outline: 3px solid var(--focus);
       outline-offset: 3px;
     }
-    .container { max-width: 48rem; margin: 0 auto; padding: 0 1.25rem; }
+    .container { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
     .skip-link {
-      position: absolute; left: -9999px; top: 0;
+      position: absolute; left: -9999px; top: 0; z-index: 100;
       background: var(--navy); color: #ffffff; padding: 0.75rem 1.25rem; font-weight: 700;
     }
     .skip-link:focus { left: 0; }
 
-    .site-header { border-bottom: 3px solid var(--navy); }
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 0.2rem 1rem rgba(11, 36, 71, 0.06);
+    }
     .header-inner {
-      max-width: 48rem; margin: 0 auto; padding: 1rem 1.25rem;
-      display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem;
+      max-width: 72rem; margin: 0 auto; padding: 0.7rem 1.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.25rem;
     }
-    .brand { color: var(--navy); text-decoration: none; font-size: 1.6rem; font-weight: 800; letter-spacing: 0.04em; }
-    .brand:hover { background: none; text-decoration: underline; }
-    .brand-full { color: var(--muted); font-size: 0.95rem; font-weight: 600; }
-    .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; margin-left: auto; }
-    .site-nav a { padding: 0.5rem 0.7rem; font-size: 1rem; font-weight: 700; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      color: var(--navy); text-decoration: none; line-height: 1.25;
+    }
+    .brand:hover { background: none; }
+    .brand:hover .brand-name { text-decoration: underline; text-underline-offset: 0.2em; }
+    .brand-mark {
+      flex: 0 0 auto; width: 2.6rem; height: 2.6rem; border-radius: 0.75rem;
+      background: var(--navy); color: #ffffff;
+      display: grid; place-items: center;
+    }
+    .brand-mark svg { width: 1.45rem; height: 1.45rem; }
+    .brand-name { display: block; font-size: 1.45rem; font-weight: 800; letter-spacing: 0.05em; }
+    .brand-full { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; }
+    .site-nav { display: flex; flex-wrap: wrap; gap: 0.15rem; margin-left: auto; }
+    .site-nav a {
+      padding: 0.55rem 0.8rem; border-radius: 999px;
+      font-size: 1rem; font-weight: 700; text-decoration: none; color: var(--navy);
+    }
+    .site-nav a:hover { background: var(--tint); text-decoration: underline; text-underline-offset: 0.2em; }
+    .site-nav a[aria-current="page"] { background: var(--tint); box-shadow: inset 0 0 0 1px var(--border); }
 
-    .hero { background: var(--tint); border-bottom: 1px solid var(--border); }
-    .hero .container { padding-top: 3rem; padding-bottom: 3rem; }
-    .hero-label { margin: 0 0 1rem; color: var(--navy); font-size: 1rem; font-weight: 700; }
-    h1 { margin: 0 0 1.25rem; color: var(--navy); font-size: clamp(1.9rem, 6vw, 2.6rem); line-height: 1.4; text-wrap: balance; }
-    .hero-lead { margin: 0 0 2rem; font-size: 1.2rem; line-height: 1.8; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(91, 156, 230, 0.35), transparent 22rem),
+        radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1.5px),
+        linear-gradient(135deg, #081c38 0%, var(--navy) 55%, var(--navy-2) 100%);
+      background-size: auto, 1.6rem 1.6rem, auto;
+      color: #ffffff;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(19rem, 0.92fr);
+      gap: 2.5rem; align-items: center;
+      padding-top: 4rem; padding-bottom: 4rem;
+    }
+    .hero-label {
+      display: inline-block; margin: 0 0 1.25rem; padding: 0.3rem 0.9rem;
+      border: 1px solid var(--sky); border-radius: 999px;
+      color: #dbeafe; font-size: 0.95rem; font-weight: 700; line-height: 1.6;
+    }
+    h1 {
+      margin: 0 0 1.25rem; font-size: clamp(2.1rem, 5.2vw, 3.3rem);
+      line-height: 1.35; text-wrap: balance; letter-spacing: 0.01em;
+    }
+    .hero-lead { margin: 0 0 2rem; font-size: 1.15rem; line-height: 1.9; color: #eef4fc; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 1.75rem; }
     .button {
-      display: inline-block; min-height: 3.25rem; padding: 0.8rem 1.6rem;
-      border-radius: 0.6rem; font-size: 1.1rem; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      min-height: 3.4rem; padding: 0.8rem 1.6rem; border-radius: 999px;
+      font-size: 1.08rem; font-weight: 800; text-decoration: none; line-height: 1.5;
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .button-primary { background: var(--navy); color: #ffffff; border: 2px solid var(--navy); }
-    .button-primary:hover { background: #1a3f74; }
-    .button-secondary { background: #ffffff; color: var(--navy); border: 2px solid var(--navy); }
-    .button-secondary:hover { background: var(--tint); }
+    .button .arrow { font-weight: 800; }
+    .button-primary { background: #ffffff; color: var(--navy); border: 2px solid #ffffff; }
+    .button-primary:hover { background: var(--tint); box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.25); }
+    .button-secondary { background: transparent; color: #ffffff; border: 2px solid var(--sky); }
+    .button-secondary:hover { background: rgba(255, 255, 255, 0.14); }
+    .hero a:focus-visible { outline-color: var(--focus-on-dark); }
+    .hero-points {
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+      margin: 0; padding: 0; list-style: none; font-size: 1rem; font-weight: 700; color: #dbeafe;
+    }
+    .hero-points li { margin: 0; }
+    .hero-points li::before { content: "✓ "; color: var(--sky); font-weight: 800; }
 
-    main section { padding: 2.75rem 0 0.5rem; }
-    h2 {
-      margin: 0 0 1.25rem; padding-left: 0.8rem;
-      border-left: 6px solid var(--accent);
-      color: var(--navy); font-size: 1.6rem; line-height: 1.45;
+    /* Hero visual: how an old link ends up somewhere else */
+    .flow-panel {
+      background: #ffffff; color: var(--ink);
+      border-radius: 1.25rem; padding: 1.4rem 1.5rem 1.2rem;
+      box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.35);
     }
-    h3 { margin: 0 0 0.4rem; color: var(--navy); font-size: 1.2rem; line-height: 1.5; }
+    .flow-panel-title { margin: 0 0 1.1rem; color: var(--navy); font-size: 1.05rem; font-weight: 800; line-height: 1.6; }
+    .flow-steps { margin: 0; padding: 0; list-style: none; }
+    .flow-steps li {
+      position: relative; display: flex; gap: 0.9rem; align-items: flex-start;
+      margin: 0; padding: 0 0 1.15rem;
+    }
+    .flow-steps li:last-child { padding-bottom: 0.2rem; }
+    .flow-steps li::before {
+      content: ""; position: absolute; left: 1.18rem; top: 2.7rem; bottom: 0.1rem;
+      border-left: 3px dotted var(--border);
+    }
+    .flow-steps li:last-child::before { display: none; }
+    .flow-icon {
+      flex: 0 0 auto; width: 2.45rem; height: 2.45rem; border-radius: 50%;
+      background: var(--tint); color: var(--navy);
+      display: grid; place-items: center; position: relative; z-index: 1;
+    }
+    .flow-icon svg { width: 1.3rem; height: 1.3rem; }
+    .flow-steps li.is-alert .flow-icon { background: #fdf3e0; color: #7c4a03; box-shadow: inset 0 0 0 2px #d9b36c; }
+    .flow-step-name { display: block; font-weight: 800; color: var(--navy); line-height: 1.55; }
+    .flow-step-desc { display: block; color: var(--muted); font-size: 0.98rem; line-height: 1.7; }
+    .flow-panel-note {
+      margin: 1rem 0 0; padding-top: 0.9rem; border-top: 1px solid var(--border);
+      font-size: 0.98rem; line-height: 1.75; color: var(--muted);
+    }
+
+    /* Sections */
+    main section { padding: 3.75rem 0 0.75rem; scroll-margin-top: 5.5rem; }
+    .section-eyebrow {
+      margin: 0 0 0.4rem; color: var(--accent);
+      font-size: 0.95rem; font-weight: 800; letter-spacing: 0.14em; line-height: 1.6;
+    }
+    h2 { margin: 0 0 1rem; color: var(--navy); font-size: clamp(1.55rem, 3.4vw, 2rem); line-height: 1.45; text-wrap: balance; }
+    .section-lead { max-width: 46rem; margin: 0 0 2rem; }
+    h3 { margin: 0 0 0.45rem; color: var(--navy); font-size: 1.22rem; line-height: 1.55; }
     p { margin: 0 0 1.1rem; }
     ul, ol { margin: 0 0 1.1rem; padding-left: 1.5rem; }
     li { margin-bottom: 0.7rem; }
     li::marker { color: var(--navy); font-weight: 700; }
+    .band { background: var(--tint-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 3.75rem; padding-bottom: 3.75rem; }
+    .band section { padding-top: 3.75rem; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.1rem; margin: 0 0 1.5rem; }
+    .card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem; box-shadow: var(--shadow);
+    }
+    .card p:last-child { margin-bottom: 0; }
+    .card-icon {
+      width: 3rem; height: 3rem; border-radius: 0.85rem; margin-bottom: 1rem;
+      background: var(--tint); color: var(--navy); display: grid; place-items: center;
+    }
+    .card-icon svg { width: 1.55rem; height: 1.55rem; }
+
+    a.card-link {
+      display: flex; flex-direction: column; color: var(--ink); text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    a.card-link:hover {
+      background: #ffffff; border-color: var(--accent);
+      box-shadow: 0 0.7rem 2rem rgba(11, 36, 71, 0.16); transform: translateY(-3px);
+    }
+    .card-link .card-cta {
+      margin-top: auto; padding-top: 1rem;
+      color: var(--link); font-weight: 800; text-decoration: underline; text-underline-offset: 0.2em;
+    }
+    .card-tag {
+      align-self: flex-start; margin-bottom: 0.9rem; padding: 0.15rem 0.8rem;
+      background: var(--tint); border: 1px solid var(--border); border-radius: 999px;
+      color: var(--navy); font-size: 0.9rem; font-weight: 800; line-height: 1.7;
+    }
+
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr); gap: 2.5rem; align-items: start; }
+    .about-grid .note { margin: 0; }
     .note {
-      background: var(--tint); border: 1px solid var(--border); border-radius: 0.6rem;
-      padding: 1rem 1.25rem; margin: 0 0 1.1rem;
+      background: var(--tint); border: 1px solid var(--border); border-left: 6px solid var(--accent);
+      border-radius: 0.75rem; padding: 1.2rem 1.4rem; margin: 0 0 1.1rem;
     }
     .note p:last-child { margin-bottom: 0; }
 
-    .steps { list-style: none; padding: 0; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.1rem; list-style: none; padding: 0; margin: 0 0 1.5rem; }
     .steps li {
-      display: flex; gap: 1rem; align-items: flex-start;
-      border: 2px solid var(--border); border-radius: 0.8rem;
-      padding: 1.1rem 1.25rem; margin-bottom: 1rem; background: #ffffff;
+      position: relative; overflow: hidden; margin: 0;
+      background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem; box-shadow: var(--shadow);
     }
     .step-number {
-      flex: 0 0 auto; width: 2.4rem; height: 2.4rem; border-radius: 50%;
-      background: var(--navy); color: #ffffff; font-weight: 800; font-size: 1.15rem;
-      display: flex; align-items: center; justify-content: center; line-height: 1;
+      display: inline-grid; place-items: center;
+      width: 2.6rem; height: 2.6rem; border-radius: 50%; margin-bottom: 1rem;
+      background: var(--navy); color: #ffffff; font-weight: 800; font-size: 1.2rem; line-height: 1;
     }
     .steps p { margin: 0; }
+    .steps a { font-weight: 700; }
 
-    .advisory-link {
-      display: block; border: 3px solid var(--navy); border-radius: 0.8rem;
-      padding: 1.4rem 1.5rem; margin: 0 0 1.25rem; text-decoration: none; color: var(--ink);
+    .policy-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.1rem; list-style: none; padding: 0; margin: 0; }
+    .policy-list li {
+      margin: 0; background: #ffffff; border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.3rem 1.5rem; box-shadow: var(--shadow);
     }
-    .advisory-link:hover { background: var(--tint); }
-    .advisory-link .advisory-title {
-      display: block; color: var(--link); font-size: 1.35rem; font-weight: 800;
-      text-decoration: underline; text-underline-offset: 0.2em; line-height: 1.5;
-    }
-    .advisory-link .advisory-desc { display: block; margin-top: 0.5rem; }
-    .advisory-link .advisory-url { display: block; margin-top: 0.5rem; color: var(--muted); font-size: 1rem; overflow-wrap: anywhere; }
 
-    .contact-mail { font-size: 1.3rem; font-weight: 700; overflow-wrap: anywhere; }
-    .disclaimer { margin-top: 2.75rem; border-top: 1px solid var(--border); padding: 1.5rem 0; }
+    .contact-panel {
+      background: linear-gradient(135deg, #081c38, var(--navy-2));
+      color: #ffffff; border-radius: 1.25rem; padding: 2.25rem;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem;
+    }
+    .contact-panel h2 { color: #ffffff; margin-bottom: 0.5rem; }
+    .contact-panel p { margin: 0; color: #eef4fc; max-width: 38rem; }
+    .contact-panel .button { margin-left: auto; }
+    .contact-panel a:focus-visible { outline-color: var(--focus-on-dark); }
+    .disclaimer { margin-top: 2.75rem; border-top: 1px solid var(--border); padding: 1.5rem 0 2.5rem; }
     .disclaimer p { margin: 0; font-size: 1rem; color: var(--muted); }
     .disclaimer strong { color: var(--ink); }
 
     .site-footer { background: var(--navy); color: #ffffff; }
-    .site-footer .container { padding-top: 2rem; padding-bottom: 2rem; }
+    .site-footer .container { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .footer-grid { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: flex-start; }
     .site-footer p { margin: 0 0 0.4rem; }
-    .footer-brand { font-size: 1.3rem; font-weight: 800; }
+    .footer-brand { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.05em; }
+    .footer-sub { color: #c9dcf2; font-size: 0.98rem; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-left: auto; padding-top: 0.4rem; }
+    .footer-nav a { color: #ffffff; font-weight: 700; }
+    .footer-nav a:hover { background: rgba(255, 255, 255, 0.16); }
+    .site-footer a:focus-visible { outline-color: var(--focus-on-dark); }
+
+    @media (max-width: 56rem) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; padding-top: 3rem; padding-bottom: 3rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .contact-panel .button { margin-left: 0; }
+      .footer-nav { margin-left: 0; }
+    }
+    @media (max-width: 40rem) {
+      body { font-size: 17px; }
+      .brand-full { display: none; }
+      .site-nav a { padding: 0.5rem 0.6rem; font-size: 0.95rem; }
+      main section { padding-top: 2.75rem; }
+      .contact-panel { padding: 1.6rem 1.4rem; }
+      .button { width: 100%; justify-content: center; }
+      .contact-panel .button { width: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .button, a.card-link { transition: none; }
+      a.card-link:hover { transform: none; }
+    }
+    @media print {
+      .site-header, .hero-actions, .footer-nav { display: none; }
+      .hero, .contact-panel, .site-footer { background: #ffffff; color: var(--ink); }
+      .hero-lead, .contact-panel p, .footer-sub { color: var(--ink); }
+      h1, .contact-panel h2 { color: var(--navy); }
+      .flow-panel, .card, .steps li, .policy-list li { box-shadow: none; }
+      body { font-size: 12pt; }
+    }
   </style>
 </head>
 <body>
@@ -133,14 +294,21 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top">DIRI</a>
-      <span class="brand-full">Domain Integrity Research Initiative</span>
+      <a class="brand" href="#top" aria-label="DIRI トップへ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 5.43"/><path d="M14 10a5 5 0 0 0-7.07 0L4.1 12.83a5 5 0 0 0 7.07 7.07l1.33-1.33"/></svg>
+        </span>
+        <span>
+          <span class="brand-name">DIRI</span>
+          <span class="brand-full">Domain Integrity Research Initiative</span>
+        </span>
+      </a>
       <nav class="site-nav" aria-label="メインナビゲーション">
         <a href="#about">DIRIについて</a>
         <a href="#activity">活動内容</a>
-        <a href="#advisories">注意情報</a>
         <a href="guide/">解説</a>
         <a href="slides/">スライド</a>
+        <a href="https://diri-research.github.io/report/">注意情報</a>
         <a href="#contact">連絡先</a>
       </nav>
     </div>
@@ -148,97 +316,221 @@
 
   <main id="main">
     <div class="hero" id="top">
-      <div class="container">
-        <p class="hero-label">個人のセキュリティ研究者による独立した調査プロジェクト</p>
-        <h1>失効したドメインの転用による被害を防ぐために</h1>
-        <p class="hero-lead">企業や団体のサイトだったドメインが失効し、第三者に再取得されて別のサイトになると、古いリンクをたどった人が意図しないページに着いてしまうことがあります。DIRIは、こうした変化を公開情報で調査し、確認できた事実をお知らせします。</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://diri-research.github.io/report/">注意情報を見る</a>
-          <a class="button button-secondary" href="#about">DIRIについて</a>
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-label">個人のセキュリティ研究者による独立した調査プロジェクト</p>
+          <h1>そのリンク、今も同じ場所を指していますか？</h1>
+          <p class="hero-lead">企業や団体のサイトだったドメインが失効し、第三者に再取得されて別のサイトになると、古いリンクをたどった人が意図しないページに着いてしまうことがあります。DIRIは、こうした変化を公開情報で調査し、確認できた事実をお知らせします。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://diri-research.github.io/report/">注意情報で事例を確認する <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="guide/">仕組みと対策を読む</a>
+          </div>
+          <ul class="hero-points">
+            <li>根拠は公開情報のみ</li>
+            <li>中立な情報提供</li>
+            <li>無料・対応の強制なし</li>
+          </ul>
+        </div>
+
+        <div class="flow-panel" aria-label="意図しない誘導が起きる流れ">
+          <p class="flow-panel-title">意図しない誘導は、こうして起きます</p>
+          <ol class="flow-steps">
+            <li>
+              <span class="flow-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 5.43"/><path d="M14 10a5 5 0 0 0-7.07 0L4.1 12.83a5 5 0 0 0 7.07 7.07l1.33-1.33"/></svg>
+              </span>
+              <span>
+                <span class="flow-step-name">公式サイトへのリンクが残る</span>
+                <span class="flow-step-desc">記事、リンク集、ブックマーク、文書の中に。</span>
+              </span>
+            </li>
+            <li>
+              <span class="flow-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              </span>
+              <span>
+                <span class="flow-step-name">ドメインが失効・廃止される</span>
+                <span class="flow-step-desc">更新忘れや、意図的な手放しによって。</span>
+              </span>
+            </li>
+            <li>
+              <span class="flow-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              </span>
+              <span>
+                <span class="flow-step-name">第三者が再取得する</span>
+                <span class="flow-step-desc">以前とは別の用途のサイトになります。</span>
+              </span>
+            </li>
+            <li class="is-alert">
+              <span class="flow-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              </span>
+              <span>
+                <span class="flow-step-name">古いリンクが、別の場所へ誘導する</span>
+                <span class="flow-step-desc">開いた人は、公式のつもりで無関係なページに着きます。</span>
+              </span>
+            </li>
+          </ol>
+          <p class="flow-panel-note">リンクを張った側にも、クリックした側にも悪意はありません。それでも誘導は起きてしまいます。</p>
         </div>
       </div>
     </div>
 
     <section id="about">
       <div class="container">
+        <p class="section-eyebrow">ABOUT</p>
         <h2>DIRIについて</h2>
-        <p>DIRI（Domain Integrity Research Initiative）は、個人のセキュリティ研究者による独立した調査プロジェクトです。企業・団体・行政機関とは関係ありません。Web上のリンクの信頼性を保ち、意図しないサイトへの誘導を減らすことを目的としています。</p>
-        <p>公式な認定や監査、法的判断を行うものではありません。</p>
+        <div class="about-grid">
+          <div>
+            <p>DIRI（Domain Integrity Research Initiative）は、個人のセキュリティ研究者による独立した調査プロジェクトです。企業・団体・行政機関とは関係ありません。Web上のリンクの信頼性を保ち、意図しないサイトへの誘導を減らすことを目的としています。</p>
+            <p>公式な認定や監査、法的判断を行うものではありません。</p>
+          </div>
+          <div class="note">
+            <p><strong>大切にしていること</strong></p>
+            <p>ドメインの再取得や使われ方の変化そのものを、悪いこととは扱いません。確認できた事実と推測を分け、調査したサイトや運営者を非難・評価せず、状況だけを中立に伝えます。</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="why">
       <div class="container">
+        <p class="section-eyebrow">WHY IT MATTERS</p>
         <h2>なぜ問題になるのか</h2>
-        <p>ドメインの持ち主が変わっても、過去に張られたリンクや、利用者の「このアドレスはあの組織のものだ」という認識は、すぐには消えません。そのため、次のようなことが起こりえます。</p>
-        <ul>
-          <li><strong>古いリンクが残り続ける。</strong>自治体や企業のページ、記事、文書の中のリンクが、以前とは別のサイトを指したままになります。</li>
-          <li><strong>利用者が誤認する。</strong>信頼していた組織のアドレスだと思って開いたページが、まったく関係のない内容になっていることがあります。</li>
-          <li><strong>気づかれにくい。</strong>リンクを張った側も、ドメインが変わったことに気づかないままのことが少なくありません。</li>
-        </ul>
+        <p class="section-lead">ドメインの持ち主が変わっても、過去に張られたリンクや、利用者の「このアドレスはあの組織のものだ」という認識は、すぐには消えません。</p>
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 5.43"/><path d="M14 10a5 5 0 0 0-7.07 0L4.1 12.83a5 5 0 0 0 7.07 7.07l1.33-1.33"/></svg>
+            </div>
+            <h3>古いリンクが残り続ける</h3>
+            <p>自治体や企業のページ、記事、文書の中のリンクが、以前とは別のサイトを指したままになります。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>利用者が誤認する</h3>
+            <p>信頼していた組織のアドレスだと思って開いたページが、まったく関係のない内容になっていることがあります。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            <h3>気づかれにくい</h3>
+            <p>リンクを張った側も、ドメインが変わったことに気づかないままのことが少なくありません。</p>
+          </div>
+        </div>
       </div>
     </section>
 
+    <div class="band">
+      <section id="for-you">
+        <div class="container">
+          <p class="section-eyebrow">START HERE</p>
+          <h2>あなたの立場から読む</h2>
+          <p class="section-lead">必要な対策は、立場によって変わります。近いものを選んで、解説ページの該当箇所から読めます。</p>
+          <div class="card-grid">
+            <a class="card card-link" href="guide/#actions-owner">
+              <span class="card-tag">ドメインを持つ側</span>
+              <h3>廃止・移行の前に、確認したいこと</h3>
+              <p>使ったドメインを手放すときの注意点と、保持・周知の考え方をまとめています。</p>
+              <span class="card-cta">ドメインを持つ側の対策を読む →</span>
+            </a>
+            <a class="card card-link" href="guide/#actions-linker">
+              <span class="card-tag">リンクを張る側</span>
+              <h3>古い外部リンクを、点検する</h3>
+              <p>定期点検や、一定期間が過ぎたリンクの無効化など、リンク元の備えを紹介しています。</p>
+              <span class="card-cta">リンクを張る側の対策を読む →</span>
+            </a>
+            <a class="card card-link" href="guide/#response">
+              <span class="card-tag">見つけた・困っている</span>
+              <h3>まず「止血・記録・使い分け」</h3>
+              <p>転用に気づいたときの初動と、相談・報告・停止依頼の窓口の使い分けを案内しています。</p>
+              <span class="card-cta">見つけたときの対応を読む →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <section id="activity">
       <div class="container">
+        <p class="section-eyebrow">ACTIVITY</p>
         <h2>活動内容</h2>
         <ol class="steps">
           <li>
             <span class="step-number" aria-hidden="true">1</span>
-            <div>
-              <h3>調査する</h3>
-              <p>公開情報だけを使って、ドメインの使われ方がどう変わったかを確認します。調査対象のサイトに負担をかけるアクセスはしません。</p>
-            </div>
+            <h3>調査する</h3>
+            <p>公開情報だけを使って、ドメインの使われ方がどう変わったかを確認します。調査対象のサイトに負担をかけるアクセスはしません。</p>
           </li>
           <li>
             <span class="step-number" aria-hidden="true">2</span>
-            <div>
-              <h3>記録して公開する</h3>
-              <p>確認できた事実を<a href="https://diri-research.github.io/report/">注意情報ページ</a>にまとめます。リンクを張っている側が、自分で判断できる材料を提供します。</p>
-            </div>
+            <h3>記録して公開する</h3>
+            <p>確認できた事実を<a href="https://diri-research.github.io/report/">注意情報ページ</a>にまとめます。リンクを張っている側が、自分で判断できる材料を提供します。</p>
           </li>
           <li>
             <span class="step-number" aria-hidden="true">3</span>
-            <div>
-              <h3>必要に応じて知らせる</h3>
-              <p>古いリンクを残しているサイトの管理者に、対象のURLと確認した状況を簡潔にお知らせすることがあります。無料で、対応を強制するものではありません。</p>
-            </div>
+            <h3>必要に応じて知らせる</h3>
+            <p>古いリンクを残しているサイトの管理者に、対象のURLと確認した状況を簡潔にお知らせすることがあります。無料で、対応を強制するものではありません。</p>
           </li>
         </ol>
         <div class="note">
-          <p><strong>大切にしていること：</strong>ドメインの再取得や使われ方の変化そのものを、悪いこととは扱いません。確認できた事実と推測を分け、調査したサイトや運営者を非難・評価せず、状況だけを中立に伝えます。誤りや変化が分かった場合は、内容を訂正・更新します。</p>
+          <p>誤りや変化が分かった場合は、内容を訂正・更新します。</p>
         </div>
       </div>
     </section>
 
     <section id="advisories">
       <div class="container">
+        <p class="section-eyebrow">RESOURCES</p>
         <h2>注意情報と資料</h2>
-        <a class="advisory-link" href="https://diri-research.github.io/report/">
-          <span class="advisory-title">失効ドメインに関する注意情報</span>
-          <span class="advisory-desc">害が大きく報告可と判断した事例について、調査で確認したドメインとその状況を掲載しています。</span>
-          <span class="advisory-url">diri-research.github.io/report/</span>
-        </a>
-        <p>失効ドメイン転用の仕組み、トラブル、相談先、対策を詳しくまとめた<a href="guide/">解説ページ</a>と、要点・チェックリスト・演習で構成した<a href="slides/">スライド</a>もあります。詳しく調べるときは解説ページをご利用ください。</p>
+        <p class="section-lead">事例を確認したい、仕組みを詳しく知りたい、研修で使いたい——目的に合わせて選べます。</p>
+        <div class="card-grid">
+          <a class="card card-link" href="https://diri-research.github.io/report/">
+            <span class="card-tag">事例</span>
+            <h3>失効ドメインに関する注意情報</h3>
+            <p>害が大きく報告可と判断した事例について、調査で確認したドメインとその状況を掲載しています。</p>
+            <span class="card-cta">注意情報を見る →</span>
+          </a>
+          <a class="card card-link" href="guide/">
+            <span class="card-tag">詳しく読む</span>
+            <h3>解説 — 失効ドメイン転用とリンクの安全</h3>
+            <p>仕組み、トラブル、相談先、法的手段の限界、先行事例、立場別の対策を、出典とともにまとめています。</p>
+            <span class="card-cta">解説ページを読む →</span>
+          </a>
+          <a class="card card-link" href="slides/">
+            <span class="card-tag">研修・共有</span>
+            <h3>スライド — 失効ドメイン転用とリンク管理</h3>
+            <p>要点・チェックリスト・自組織点検の演習で構成しています。詳しい数値や出典は解説ページへ。</p>
+            <span class="card-cta">スライドを開く →</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <section id="policy">
       <div class="container">
+        <p class="section-eyebrow">POLICY</p>
         <h2>調査と通知の方針</h2>
-        <ul>
-          <li>根拠は、誰でも確認できる公開情報に限ります。</li>
-          <li>情報の収集や整理、通知文案の準備にAIを使う場合がありますが、事実の判断や対外的な通知は、必ず人間が確認してから行います。自動生成された通知がそのまま外部へ送られることはありません。</li>
-          <li>通知や公開は、影響の大きさを見て個別に判断します。緊急対応や返信の期限をお約束するものではありません。</li>
+        <ul class="policy-list">
+          <li><strong>根拠は公開情報に限ります。</strong><br>誰でも確認できる情報をもとに、事実と推測を分けて記録します。</li>
+          <li><strong>判断は人間が行います。</strong><br>情報の収集や整理、通知文案の準備にAIを使う場合がありますが、事実の判断や対外的な通知は、必ず人間が確認してから行います。自動生成された通知がそのまま外部へ送られることはありません。</li>
+          <li><strong>個別に判断します。</strong><br>通知や公開は、影響の大きさを見て個別に判断します。緊急対応や返信の期限をお約束するものではありません。</li>
         </ul>
       </div>
     </section>
 
     <section id="contact">
       <div class="container">
-        <h2>連絡先</h2>
-        <p>調査・掲載内容に関するご連絡、訂正のご依頼、協力のご相談は、こちらのメールアドレスへお寄せください。</p>
-        <p class="contact-mail"><a href="mailto:niu0akep4@mozmail.com">niu0akep4@mozmail.com</a></p>
+        <div class="contact-panel">
+          <div>
+            <h2>連絡先</h2>
+            <p>調査・掲載内容に関するご連絡、訂正のご依頼、協力のご相談は、こちらのメールアドレスへお寄せください。</p>
+          </div>
+          <a class="button button-primary" href="mailto:niu0akep4@mozmail.com">niu0akep4@mozmail.com</a>
+        </div>
       </div>
     </section>
 
@@ -250,10 +542,18 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p class="footer-brand">DIRI</p>
-      <p>Domain Integrity Research Initiative</p>
-      <p>個人のセキュリティ研究者による独立した調査プロジェクト</p>
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">DIRI</p>
+        <p class="footer-sub">Domain Integrity Research Initiative<br>個人のセキュリティ研究者による独立した調査プロジェクト</p>
+      </div>
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <a href="#about">DIRIについて</a>
+        <a href="guide/">解説</a>
+        <a href="slides/">スライド</a>
+        <a href="https://diri-research.github.io/report/">注意情報</a>
+        <a href="#contact">連絡先</a>
+      </nav>
     </div>
   </footer>
 </body>

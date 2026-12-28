@@ -6,42 +6,67 @@
 <meta name="theme-color" content="#0e2a52">
 <meta name="description" content="DIRI（Domain Integrity Research Initiative）は、失効ドメインの再取得・転用によるリンク先の変化を公開情報で調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。意図しない誘導の仕組み、トラブル、相談先、対策を解説します。">
 <title>失効ドメイン転用とリンクの安全 — 解説 | DIRI</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://diri-research.github.io/pr/guide/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="失効ドメイン転用とリンクの安全 — 解説 | DIRI">
 <meta property="og:description" content="DIRI（Domain Integrity Research Initiative）は、失効ドメインの再取得・転用によるリンク先の変化を公開情報で調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。">
 <meta property="og:url" content="https://diri-research.github.io/pr/guide/">
 <style>
-:root{--ink:#17233a;--muted:#3f4d63;--navy:#0e2a52;--link:#0a4d9e;--accent:#1d5fb8;--tint:#edf3fa;--border:#a9bed6;--focus:#b26a00;--warn-bg:#fdf3e0;--warn:#7c4a03}
-*{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{--ink:#17233a;--muted:#3f4d63;--navy:#0b2447;--navy-2:#123a6e;--link:#0a4d9e;--accent:#1d5fb8;--sky:#9ec5f5;--tint:#edf3fa;--tint-2:#f6f9fd;--border:#b9cadd;--focus:#9a5b00;--warn-bg:#fdf3e0;--warn-border:#d9b36c;--shadow:0 .35rem 1.4rem rgba(11,36,71,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;font-size:18px;line-height:1.85}
 a{color:var(--link);text-decoration:underline;text-underline-offset:.2em}a:hover{background:var(--tint)}a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.container{max-width:48rem;margin:0 auto;padding:0 1.25rem}
-.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:.75rem 1.25rem;font-weight:700}.skip-link:focus{left:0}
-.site-header{border-bottom:3px solid var(--navy)}.header-inner{max-width:48rem;margin:0 auto;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.5rem}
-.brand{color:var(--navy);text-decoration:none;font-size:1.6rem;font-weight:800;letter-spacing:.04em}.brand-full{color:var(--muted);font-size:.95rem;font-weight:600}
-.site-nav{display:flex;flex-wrap:wrap;gap:.25rem .5rem;margin-left:auto}.site-nav a{padding:.5rem .7rem;font-size:1rem;font-weight:700}
-.hero{background:var(--tint);border-bottom:1px solid var(--border)}.hero .container{padding-top:3rem;padding-bottom:3rem}
-.hero-label{margin:0 0 1rem;color:var(--navy);font-weight:700}h1{margin:0 0 1.25rem;color:var(--navy);font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.4;text-wrap:balance}
-.hero-lead{margin:0 0 1rem;font-size:1.15rem}.meta{color:var(--muted);font-size:1rem;margin:0}
-main section{padding:2.5rem 0 .5rem}h2{margin:0 0 1.25rem;padding-left:.8rem;border-left:6px solid var(--accent);color:var(--navy);font-size:1.6rem;line-height:1.45}
-h3{margin:1.75rem 0 .4rem;color:var(--navy);font-size:1.2rem;line-height:1.5}p{margin:0 0 1.1rem}ul,ol{margin:0 0 1.1rem;padding-left:1.5rem}li{margin-bottom:.7rem}li::marker{color:var(--navy);font-weight:700}
-.note,.warn{border:1px solid var(--border);border-radius:.6rem;padding:1rem 1.25rem;margin:0 0 1.1rem;background:var(--tint)}.warn{background:var(--warn-bg);border-color:#d9b36c;color:var(--ink)}.note p:last-child,.warn p:last-child{margin-bottom:0}
-.toc{border:2px solid var(--border);border-radius:.8rem;padding:1.25rem 1.5rem;margin:2rem 0 0}.toc h2{border:0;padding:0;font-size:1.25rem;margin-bottom:.75rem}.toc ol{margin:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:0 0 1.1rem}.card{border:2px solid var(--border);border-radius:.8rem;padding:1.1rem 1.25rem}.card h3{margin-top:0}.card p:last-child{margin-bottom:0}
-.steps{list-style:none;padding:0}.steps li{display:flex;gap:1rem;align-items:flex-start;border:2px solid var(--border);border-radius:.8rem;padding:1.1rem 1.25rem;margin-bottom:1rem}
-.step-number{flex:0 0 auto;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}.steps h3{margin-top:0}.steps p{margin:0}
-table{border-collapse:collapse;width:100%;margin:0 0 1.1rem;font-size:1rem;line-height:1.7}th,td{border:1px solid var(--border);padding:.7rem .8rem;text-align:left;vertical-align:top}th{background:var(--tint);color:var(--navy)}
-.big{font-size:2rem;font-weight:800;color:var(--navy);line-height:1.3}
+.container{max-width:50rem;margin:0 auto;padding:0 1.25rem}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--navy);color:#fff;padding:.75rem 1.25rem;font-weight:700}.skip-link:focus{left:0}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);box-shadow:0 .2rem 1rem rgba(11,36,71,.06)}
+.header-inner{max-width:72rem;margin:0 auto;padding:.7rem 1.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.25rem}
+.brand{display:inline-flex;align-items:center;gap:.7rem;color:var(--navy);text-decoration:none;line-height:1.25}.brand:hover{background:none}.brand:hover .brand-name{text-decoration:underline;text-underline-offset:.2em}
+.brand-mark{flex:0 0 auto;width:2.6rem;height:2.6rem;border-radius:.75rem;background:var(--navy);color:#fff;display:grid;place-items:center}.brand-mark svg{width:1.45rem;height:1.45rem}
+.brand-name{display:block;font-size:1.45rem;font-weight:800;letter-spacing:.05em}.brand-full{display:block;color:var(--muted);font-size:.78rem;font-weight:600}
+.site-nav{display:flex;flex-wrap:wrap;gap:.15rem;margin-left:auto}.site-nav a{padding:.55rem .8rem;border-radius:999px;font-size:1rem;font-weight:700;text-decoration:none;color:var(--navy)}
+.site-nav a:hover{background:var(--tint);text-decoration:underline;text-underline-offset:.2em}.site-nav a[aria-current="page"]{background:var(--tint);box-shadow:inset 0 0 0 1px var(--border)}
+.hero{background:radial-gradient(circle at 92% 0%,rgba(91,156,230,.28),transparent 24rem),radial-gradient(rgba(11,36,71,.10) 1px,transparent 1.5px),linear-gradient(180deg,var(--tint),#fff);background-size:auto,1.6rem 1.6rem,auto;border-bottom:1px solid var(--border)}
+.hero .container{padding-top:3.5rem;padding-bottom:3rem}
+.hero-label{display:inline-block;margin:0 0 1.1rem;padding:.3rem .9rem;border:1px solid var(--accent);border-radius:999px;background:#fff;color:var(--navy);font-size:.95rem;font-weight:700;line-height:1.6}
+h1{margin:0 0 1.25rem;color:var(--navy);font-size:clamp(2rem,5vw,3rem);line-height:1.4;text-wrap:balance}
+.hero-lead{margin:0 0 1rem;font-size:1.18rem;line-height:1.9}.meta{color:var(--muted);font-size:1rem;margin:0}
+main{counter-reset:section}
+main section{padding:3rem 0 .5rem;scroll-margin-top:5.5rem}
+main section>div>h2{counter-increment:section}
+main section>div>h2::before{content:counter(section,decimal-leading-zero);display:block;margin-bottom:.35rem;color:var(--accent);font-size:.95rem;font-weight:800;letter-spacing:.18em;line-height:1.6}
+h2{margin:0 0 1.25rem;color:var(--navy);font-size:clamp(1.5rem,3.4vw,1.9rem);line-height:1.45;text-wrap:balance}
+h3{margin:1.9rem 0 .45rem;color:var(--navy);font-size:1.22rem;line-height:1.55;scroll-margin-top:5.5rem}
+p{margin:0 0 1.1rem}ul,ol{margin:0 0 1.1rem;padding-left:1.5rem}li{margin-bottom:.7rem}li::marker{color:var(--navy);font-weight:700}
+blockquote{margin:0 0 1.1rem;padding:1rem 1.4rem;background:var(--tint-2);border-left:6px solid var(--accent);border-radius:.5rem}blockquote p:last-child{margin-bottom:0}
+.note,.warn{border:1px solid var(--border);border-left:6px solid var(--accent);border-radius:.75rem;padding:1.15rem 1.35rem;margin:0 0 1.1rem;background:var(--tint)}
+.warn{background:var(--warn-bg);border-color:var(--warn-border);border-left-color:#b26a00}.note p:last-child,.warn p:last-child{margin-bottom:0}
+.toc{background:#fff;border:1px solid var(--border);border-radius:1rem;box-shadow:var(--shadow);padding:1.4rem 1.6rem;margin:2.25rem 0 0}
+.toc h2{font-size:1.25rem;margin-bottom:1rem}.toc ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1.75rem;counter-reset:toc}
+.toc li{margin:0;counter-increment:toc}.toc a{display:flex;gap:.7rem;padding:.55rem .7rem;border-radius:.6rem;text-decoration:none;color:var(--navy);font-weight:700;line-height:1.6}
+.toc a::before{content:counter(toc,decimal-leading-zero);color:var(--accent);font-weight:800}.toc a:hover{background:var(--tint);text-decoration:underline;text-underline-offset:.2em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.1rem;margin:0 0 1.1rem}
+.card{border:1px solid var(--border);border-radius:1rem;padding:1.35rem 1.45rem;background:#fff;box-shadow:var(--shadow)}.card h3{margin-top:0}.card p:last-child{margin-bottom:0}
+.steps{list-style:none;padding:0;display:grid;gap:1rem}.steps li{display:flex;gap:1rem;align-items:flex-start;border:1px solid var(--border);border-radius:1rem;padding:1.25rem 1.4rem;margin:0;background:#fff;box-shadow:var(--shadow)}
+.step-number{flex:0 0 auto;width:2.55rem;height:2.55rem;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:1.15rem;display:flex;align-items:center;justify-content:center;line-height:1}.steps h3{margin-top:0}.steps p{margin:0}
+table{border-collapse:collapse;width:100%;margin:0 0 1.1rem;font-size:1rem;line-height:1.7}caption{text-align:left;font-weight:800;color:var(--navy);padding-bottom:.5rem}
+th,td{border:1px solid var(--border);padding:.7rem .9rem;text-align:left;vertical-align:top}th{background:var(--tint);color:var(--navy)}
+.big{font-size:2.4rem;font-weight:800;color:var(--navy);line-height:1.3}
 .sources{font-size:1rem;line-height:1.75}.sources li{margin-bottom:.5rem;overflow-wrap:anywhere}
-.site-footer{background:var(--navy);color:#fff;margin-top:3rem}.site-footer .container{padding-top:2rem;padding-bottom:2rem}.site-footer p{margin:0 0 .4rem}.footer-brand{font-size:1.3rem;font-weight:800}
-@media print{.site-nav,.skip-link{display:none}body{font-size:12pt}a{color:var(--ink)}main section{padding-top:1.5rem}}
+.site-footer{background:var(--navy);color:#fff;margin-top:3.5rem}.site-footer .container{max-width:72rem;padding-top:2.5rem;padding-bottom:2.5rem}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:flex-start}.site-footer p{margin:0 0 .4rem}
+.footer-brand{font-size:1.4rem;font-weight:800;letter-spacing:.05em}.footer-sub{color:#c9dcf2;font-size:.98rem}
+.footer-nav{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-left:auto;padding-top:.4rem}.footer-nav a{color:#fff;font-weight:700}.footer-nav a:hover{background:rgba(255,255,255,.16)}
+.site-footer a:focus-visible{outline-color:#ffc266}
+@media(max-width:44rem){body{font-size:17px}.brand-full{display:none}.site-nav a{padding:.5rem .6rem;font-size:.95rem}.toc ol{grid-template-columns:1fr}.hero .container{padding-top:2.5rem}table{display:block;overflow-x:auto}.footer-nav{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.site-header,.skip-link,.footer-nav{display:none}body{font-size:12pt}a{color:var(--ink)}main section{padding-top:1.5rem}.card,.steps li,.toc{box-shadow:none}.site-footer{background:#fff;color:var(--ink)}.footer-sub{color:var(--ink)}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>
 <header class="site-header"><div class="header-inner">
-<a class="brand" href="../">DIRI</a><span class="brand-full">Domain Integrity Research Initiative</span>
+<a class="brand" href="../" aria-label="DIRI トップへ"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 5.43"/><path d="M14 10a5 5 0 0 0-7.07 0L4.1 12.83a5 5 0 0 0 7.07 7.07l1.33-1.33"/></svg></span><span><span class="brand-name">DIRI</span><span class="brand-full">Domain Integrity Research Initiative</span></span></a>
 <nav class="site-nav" aria-label="メインナビゲーション">
 <a href="../#about">DIRIについて</a><a href="./" aria-current="page">解説</a><a href="../slides/">スライド</a><a href="https://diri-research.github.io/report/">注意情報</a><a href="../#contact">連絡先</a>
 </nav></div></header>
@@ -191,7 +216,7 @@ table{border-collapse:collapse;width:100%;margin:0 0 1.1rem;font-size:1rem;line-
 <section id="actions"><div class="container">
 <h2>どうするべきか — 立場別に</h2>
 <p>国・自治体・民間に前例があるため、既存の型をそのまま採用できます。まずは自組織の立場に合うものから始めてください。</p>
-<h3>ドメインを持つ側</h3>
+<h3 id="actions-owner">ドメインを持つ側</h3>
 <ul>
 <li>原則は継続。使ったドメインは、すぐ手放さないことが最も有効です</li>
 <li>やむを得ず廃止する場合も、サービス終了後、最低10年程度継続してから廃止するなどの対策が考えられるとされています（<a href="https://www.antiphishing.jp/report/guideline/antiphishing_guideline2026.html">フィッシング対策協議会「フィッシング対策ガイドライン 2026年度版」4.1.3</a>）</li>
@@ -201,7 +226,7 @@ table{border-collapse:collapse;width:100%;margin:0 0 1.1rem;font-size:1rem;line-
 <li>廃止時は事前周知、リンク元への削除依頼、公式注意喚起ページの公開と随時更新を</li>
 <li>旧ドメイン宛メールが第三者に届く可能性にも注意。連絡先として残っている場合は、変更と周知を</li>
 </ul>
-<h3>リンクを張る側</h3>
+<h3 id="actions-linker">リンクを張る側</h3>
 <ul>
 <li>古い外部リンクを定期的に点検する</li>
 <li>一定期間が過ぎた外部リンクは無効化する（ナタリー方式。リンク先の名称だけを残す形がおすすめです）</li>
@@ -210,7 +235,7 @@ table{border-collapse:collapse;width:100%;margin:0 0 1.1rem;font-size:1rem;line-
 <li>注意喚起が出たら、速やかにリンクを解除する</li>
 <li>自組織のドメインを失効させない。廃止する場合は、注意喚起とリンク先への周知を</li>
 </ul>
-<h3>閲覧者</h3>
+<h3 id="actions-reader">閲覧者</h3>
 <ul>
 <li>古いブックマークや検索結果から開いたサイトが、今も公式とは限りません</li>
 <li>個人情報を入力する前に、現在の公式ドメイン（lg.jpなど）を確認する</li>
@@ -278,10 +303,9 @@ table{border-collapse:collapse;width:100%;margin:0 0 1.1rem;font-size:1rem;line-
 </div></section>
 </main>
 
-<footer class="site-footer"><div class="container">
-<p class="footer-brand">DIRI</p>
-<p>Domain Integrity Research Initiative</p>
-<p>個人のセキュリティ研究者による独立した調査プロジェクト</p>
+<footer class="site-footer"><div class="container footer-grid">
+<div><p class="footer-brand">DIRI</p><p class="footer-sub">Domain Integrity Research Initiative<br>個人のセキュリティ研究者による独立した調査プロジェクト</p></div>
+<nav class="footer-nav" aria-label="フッターナビゲーション"><a href="../">トップ</a><a href="../slides/">スライド</a><a href="https://diri-research.github.io/report/">注意情報</a><a href="../#contact">連絡先</a></nav>
 </div></footer>
 </body>
 </html>
