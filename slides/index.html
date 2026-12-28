@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="DIRI（Domain Integrity Research Initiative）は、失効ドメインの再登録・転用によるリンク先の変化を調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。そのスライドです。">
+<meta name="description" content="DIRI（Domain Integrity Research Initiative）は、失効ドメインの再取得・転用によるリンク先の変化を公開情報で調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。そのスライドです。">
 <title>スライド — 失効ドメイン転用とリンク管理 | DIRI</title>
 <link rel="canonical" href="https://diri-research.github.io/pr/slides/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="スライド — 失効ドメイン転用とリンク管理 | DIRI">
-<meta property="og:description" content="DIRI（Domain Integrity Research Initiative）は、失効ドメインの再登録・転用によるリンク先の変化を調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。">
+<meta property="og:description" content="DIRI（Domain Integrity Research Initiative）は、失効ドメインの再取得・転用によるリンク先の変化を公開情報で調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。">
 <meta property="og:url" content="https://diri-research.github.io/pr/slides/">
 <style>
 :root{--blue:#1c3a66;--sky:#7ba6d9;--pale:#eaf1fb;--bg:#eef3f9;--ink:#111827;--sub:#2e3d52;--line:#a9c0da;--link:#0b4391;--warn-bg:#fdf3e0;--ok:#14532d;--ok-bg:#e7f4ec}
@@ -62,7 +62,7 @@ table{border-collapse:collapse;width:100%;font-size:clamp(14px,min(1.8vw,2.7dvh)
 <p class="brand">DIRI</p><p class="brand-sub">Domain Integrity Research Initiative</p><div class="cover-rule"></div>
 <h1>失効ドメイン転用と<br>リンク管理</h1>
 <p class="lead">そのリンク、今も同じ場所を指していますか？<br>仕組み・見つけたときの対応・予防の設計を、要点と演習で学びます。</p>
-<p class="note">DIRI（Domain Integrity Research Initiative）は、失効ドメインの再登録・転用によるリンク先の変化を調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。<br>詳しい解説と出典：<a href="../guide/">ウェブサイト解説ページ</a> ／ 2026年12月28日更新</p>
+<p class="note">DIRI（Domain Integrity Research Initiative）は、失効ドメインの再取得・転用によるリンク先の変化を公開情報で調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。<br>詳しい解説と出典：<a href="../guide/">ウェブサイト解説ページ</a> ／ 2026年12月28日更新</p>
 </div></section>
 
 <section class="slide" data-title="学習目標">
@@ -110,7 +110,7 @@ table{border-collapse:collapse;width:100%;font-size:clamp(14px,min(1.8vw,2.7dvh)
 <section class="slide" data-title="トラブルの4分類">
 <p class="kicker">トラブル</p><h2>影響は、サイトだけにとどまらない</h2>
 <div class="grid">
-<div class="card"><h3>閲覧者の被害</h3><p>フィッシング、偽通販、マルウェア、アダルト・ギャンブル誘導。急ぐ人ほど誤認しやすい。</p></div>
+<div class="card"><h3>閲覧者の被害</h3><p>フィッシング、偽通販、マルウェア、アダルト・ギャンブル誘導。急ぐ人が誤認するおそれがある。</p></div>
 <div class="card"><h3>信用・対応負担</h3><p>名称・ロゴ複製、苦情集中、検索結果の汚染、削除依頼のコスト。</p></div>
 <div class="card"><h3>メール・アカウント</h3><p>同じアドレス再作成で、なりすまし・受信・パスワード再設定悪用の恐れ。</p></div>
 <div class="card"><h3>直せない経路</h3><p>印刷物・QR・配布済みPDF・旧アプリ内リンク。DNS残存の点検も必要。</p></div>
@@ -132,11 +132,13 @@ table{border-collapse:collapse;width:100%;font-size:clamp(14px,min(1.8vw,2.7dvh)
 <p class="kicker">対応</p><h2>窓口ごとに、できることが違う</h2>
 <table>
 <tr><th scope="col">目的</th><th scope="col">窓口の例</th><th scope="col">できること</th></tr>
-<tr><td>被害・犯罪</td><td>金融機関／警察 #9110（緊急110）／消費者ホットライン188</td><td>送金停止の相談、被害相談</td></tr>
+<tr><td>送金・カード被害</td><td>振込先の金融機関／カード会社、警察 #9110（緊急110）</td><td>口座・カードの利用停止相談、被害相談</td></tr>
+<tr><td>消費生活トラブル</td><td>消費者ホットライン188</td><td>近くの消費生活センター等へ案内</td></tr>
 <tr><td>技術相談</td><td>IPA安心相談窓口</td><td>助言</td></tr>
-<tr><td>フィッシング報告</td><td>フィッシング対策協議会</td><td>情報共有・警告への連携</td></tr>
-<tr><td>閉鎖調整</td><td>JPCERT/CC、ホスティング・レジストラのabuse窓口</td><td>管理者への連絡依頼</td></tr>
-<tr><td>取り戻す</td><td>JP-DRP／UDRP／裁判</td><td>移転・取消／差止め・損害賠償</td></tr>
+<tr><td>フィッシング報告</td><td>フィッシング対策協議会</td><td>情報共有（関係機関・被害組織へ提供される場合がある）</td></tr>
+<tr><td>停止・削除等の連絡調整</td><td>JPCERT/CC、ホスティング・レジストラのabuse窓口</td><td>管理者への連絡依頼（保証なし）</td></tr>
+<tr><td>取り戻す</td><td>JP-DRP／UDRP</td><td>移転・取消</td></tr>
+<tr><td>止める・賠償</td><td>裁判</td><td>差止め・損害賠償</td></tr>
 </table>
 <p class="note">連絡先の詳細は<a href="../guide/#response">解説ページ「見つけたら」</a>。</p>
 </section>
@@ -144,20 +146,20 @@ table{border-collapse:collapse;width:100%;font-size:clamp(14px,min(1.8vw,2.7dvh)
 <section class="slide" data-title="取り戻す手段と限界">
 <p class="kicker">法的手段</p><h2>取り戻す手段には、要件と限界がある</h2>
 <div class="grid">
-<div class="card"><h3>JP-DRP（.jp）</h3><p>商標等との類似、権利・正当な利益の不存在、不正の目的——3要件すべてが必要。救済は移転・取消のみ。</p></div>
-<div class="card"><h3>UDRP（.comなど）</h3><p>商標との類似、権利不存在、悪意の登録かつ使用。救済は移転・取消のみ。</p></div>
-<div class="card"><h3>裁判</h3><p>不正競争防止法・商標法・著作権など。差止め・損害賠償も可能だが、相手特定・時間・費用が課題。</p></div>
+<div class="card"><h3>JP-DRP（.jp）</h3><p>申立人が権利・正当な利益を有する商標等との同一・混同類似、登録者の権利・正当な利益の不存在、不正の目的——3要件すべてが必要。救済は移転・取消のみ。</p></div>
+<div class="card"><h3>UDRP（UDRPを採用するドメイン）</h3><p>申立人が権利を有する商標等と同一または混同類似、登録者の権利・正当な利益の不存在、悪意の登録かつ使用——3要件すべてが必要。救済は移転・取消のみ。</p></div>
+<div class="card"><h3>裁判</h3><p>不正競争防止法・商標法・著作権など。侵害が成立する態様であれば差止め・損害賠償も可能だが、相手特定・時間・費用が課題。</p></div>
 </div>
-<div class="warnbox">事業名・施設名に商標登録がない場合、<strong>名称だけでは取り戻せるとは限らない</strong>。旧表示の複製・誤認・誘導・リンク残存など、事実の積み上げが重要。個別判断は弁護士・弁理士へ。</div>
+<div class="warnbox">商標登録がなくても、表示に関する権利・正当な利益や周知性等を示せれば手段が使える場合がある。逆に<strong>名称が同じだけでは足りず</strong>、旧表示の複製・誤認・誘導・リンク残存など、事実の積み上げが重要。個別判断は弁護士・弁理士へ。</div>
 </section>
 
 <section class="slide" data-title="先行事例から学ぶ設計">
 <p class="kicker">先行事例</p><h2>前例がある。ゼロから設計しなくてよい</h2>
 <div class="grid">
-<div class="card"><div class="num">DS-900</div><h3>国</h3><p>集約化、廃止時は案内＋旧ドメイン1年以上保持、DNS整理。</p></div>
-<div class="card"><div class="num">3年</div><h3>名古屋市</h3><p>2027年4月以降閉鎖分から、閉鎖後3年管理をルール化。自治体はlg.jp原則の例も。</p></div>
-<div class="card"><div class="num">15.1%</div><h3>映画公式サイト</h3><p>邦画332本中50本で再登録の可能性。親ドメイン配下の制作は0件の例。</p></div>
-<div class="card"><div class="num">5年</div><h3>音楽ナタリー</h3><p>公開5年超の記事はリンクオフ。名称だけ残して記録性を保つ。</p></div>
+<div class="card"><div class="num">DS-900</div><h3>国</h3><p>集約化、廃止時は案内。旧ドメイン保持は区分により1年以上／一定期間。DNS整理。</p></div>
+<div class="card"><div class="num">3年（報道）</div><h3>名古屋市</h3><p>2027年4月以降閉鎖分から、閉鎖後3年管理を義務付けたと報道。自治体はlg.jpを含むドメインを原則利用する例も。</p></div>
+<div class="card"><div class="num">15.1%</div><h3>映画公式サイト</h3><p>邦画332本中50本で再登録の可能性。親ドメイン配下で制作するワーナーは0件（29本中）。</p></div>
+<div class="card"><div class="num">5年</div><h3>音楽ナタリー</h3><p>公開から5年以上経過した記事はリンクオフ。名称だけ残して記録性を保つ。</p></div>
 </div>
 <p class="note">数値・出典の詳細は<a href="../guide/#precedents">解説ページ「先行事例」</a>。保持期間の目安は前提が異なる点に注意。</p>
 </section>
