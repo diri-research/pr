@@ -241,7 +241,7 @@
 </style>
 </head>
 <body>
-<div class="progress" id="progress" aria-hidden="true" style="width:7.1%"></div>
+<div class="progress" id="progress" aria-hidden="true" style="width:5.9%"></div>
 <div class="deck">
   <main class="stage" id="stage" aria-live="polite">
 
@@ -255,7 +255,7 @@
         <p class="lead">失効したドメインの再登録によって起きる、<strong>意図しない誘導</strong>を減らすための注意喚起と、個人のセキュリティ研究者による独立した調査プロジェクトであるDIRIの活動紹介です（企業・団体・行政機関とは関係ありません）。</p>
         <p class="quote">DIRIの標語：小さな気づきが、大きな被害を防げるかもしれません。一緒に、より安心なインターネットを目指しましょう。</p>
         <p class="audience"><strong>対象読者：</strong>自治体・企業等のドメイン管理者、リンクを張るメディア・サイト管理者、一般の閲覧者</p>
-        <p class="date-line">2026年12月25日作成（出典は同日確認）</p>
+        <p class="date-line">2026年12月25日作成・12月28日更新（追加出典は更新日に確認）</p>
       </div>
     </section>
 
@@ -297,7 +297,7 @@
     <section class="slide" data-title="誘導先は、さまざまです">
       <p class="kicker">何が起きるか</p>
       <h2>誘導先は、さまざまです</h2>
-      <p class="lead" style="margin-bottom:16px">以下は、<strong>DIRIの掲載事例、自治体の公式注意喚起、映画公式サイト調査の内訳で確認されている例</strong>です。DIRIの掲載17件の内訳ではありません。</p>
+      <p class="lead" style="margin-bottom:16px">以下は、<strong>DIRIの掲載事例、自治体の公式注意喚起、映画公式サイト調査の内訳で確認されている例</strong>です。DIRIの掲載22件の内訳ではありません。</p>
       <div class="cards">
         <div class="card"><h3>成人向けサイト</h3><p>公式情報のつもりで開いた先が、成人向けコンテンツだった、というケース。</p></div>
         <div class="card"><h3>オンラインカジノ誘導</h3><p>ギャンブル関連サイトへの誘導ページに変わっているケース。</p></div>
@@ -316,7 +316,65 @@
       <div class="callout ok">問題は、<strong>「意図しない誘導」</strong>です。古いリンクを残したままにしないこと——それが、リンク元と閲覧者の双方を守ります。</div>
     </section>
 
+
     <!-- 6 -->
+    <section class="slide dense" data-title="再取得で起こりうるトラブル">
+      <p class="kicker">トラブル</p>
+      <h2>起こりうるトラブルは、<br>サイトだけではありません</h2>
+      <p class="lead" style="margin-bottom:14px">リンク・ブックマーク・検索エンジンの評価が残るため、旧運営者と無関係でも「公式の続き」に見えることがあります。</p>
+      <div class="gov">
+        <div class="card"><h3>閲覧者の被害</h3><p>旧公式画面を模倣したサイト、フィッシング、偽通販、マルウェア配布、アダルト・ギャンブル誘導など。子ども、患者、申込者など、急いで情報を探す人ほど誤認しやすくなります。</p></div>
+        <div class="card"><h3>旧運営者の信用・対応負担</h3><p>名称・ロゴ・旧画面の複製による信用毀損、苦情や問い合わせの集中、検索結果の汚染。注意喚起やリンク削除依頼にも、時間と費用がかかります。</p></div>
+        <div class="card"><h3>メール・アカウントの乗っ取り</h3><p>同じメールアドレスを再作成されると、なりすまし送信や旧アドレス宛メールの受信が起こり得ます。パスワード再設定に使われれば、SNSやクラウドのアカウント乗っ取り、情報漏えいにつながるおそれがあります。</p></div>
+        <div class="card"><h3>直せない経路・周辺への波及</h3><p>QRコード、印刷物、PDF、アプリ内リンクは後から直せません。あわせて、サブドメインやDNS設定の残存、ネームサーバーホストとしての利用がないかも点検が必要です。</p></div>
+      </div>
+      <div class="callout warn"><strong>特に危険な組み合わせ：</strong>旧公式表示の複製 ＋ 個人情報・決済の入力や外部誘導 ＋ 信頼できるサイトからのリンク残存。</div>
+      <p class="src">出典：JPRS「<a href="https://jprs.jp/related-info/important/2025/251219.html" target="_blank" rel="noopener">ドメイン名重要ニュース（2025年）</a>」（ドロップキャッチ、オンラインカジノ・フィッシング、メールアドレス悪用のリスク）／JPRS「<a href="https://jprs.jp/registration/suspended/presentation20210304.pdf" target="_blank" rel="noopener">ドメイン名の廃止にあたっての注意</a>」</p>
+    </section>
+
+    <!-- 7 -->
+    <section class="slide dense" data-title="見つけたら：止血・記録・相談先の使い分け">
+      <p class="kicker">相談・報告</p>
+      <h2>見つけたら、まず<br>「止血・記録・使い分け」</h2>
+      <div class="role">
+        <div class="card"><h3>1. 自組織で即時対応</h3><ul>
+          <li>公式サイト・SNSで「旧ドメインは無関係」と注意喚起し、入力・送金を止める</li>
+          <li>自組織のリンクを解除し、リンク元へ削除を依頼する</li>
+          <li>URL、画面、確認日時、遷移先、問い合わせ内容を記録する（入力や購入はしない）</li>
+          <li>旧メールアドレス宛の送信を止め、そのアドレスで登録したサービスの連絡先を変更・削除する</li>
+          <li>登録者への連絡は、証拠保全と専門家相談の後に行う方が安全な場合があります</li>
+        </ul></div>
+        <div class="card"><h3>2. 被害・犯罪のおそれ</h3><ul>
+          <li>入力・送金してしまったら、まず金融機関・カード会社へ連絡する</li>
+          <li>警察：<a href="https://www.npa.go.jp/bureau/cyber/soudan.html" target="_blank" rel="noopener">警察庁サイバー事案相談窓口</a>、警察相談専用電話 <strong>#9110</strong>（緊急時は110番）</li>
+          <li>消費生活のトラブル：消費者ホットライン <strong>188</strong></li>
+          <li>技術的な相談：<a href="https://www.ipa.go.jp/security/anshin/" target="_blank" rel="noopener">IPA情報セキュリティ安心相談窓口</a> 03-5978-7509</li>
+        </ul></div>
+        <div class="card"><h3>3. 停止・情報共有の依頼</h3><ul>
+          <li>フィッシング：<a href="https://www.antiphishing.jp/registration.html" target="_blank" rel="noopener">フィッシング対策協議会へ報告</a></li>
+          <li>フィッシング・マルウェア等の閉鎖調整：<a href="https://www.jpcert.or.jp/form/" target="_blank" rel="noopener">JPCERT/CCインシデント対応依頼</a></li>
+          <li>ブラウザの警告表示、ホスティング事業者・レジストラのabuse窓口への報告も併用する</li>
+          <li>ただし、違法・有害情報全般の削除や法的対応の代行は、JPCERT/CCの対象外です</li>
+        </ul></div>
+      </div>
+      <p class="note"><strong>窓口ごとにできることが違います。</strong>相談＝助言、報告＝情報共有、閉鎖依頼＝管理者への連絡、紛争処理＝移転・取消、裁判＝差止め・損害賠償です。目的に合う窓口を組み合わせてください。</p>
+    </section>
+
+    <!-- 8 -->
+    <section class="slide dense" data-title="取り戻す・止める手段と、その限界">
+      <p class="kicker">法的手段</p>
+      <h2>取り戻す・止める手段には、<br>要件と限界があります</h2>
+      <div class="gov">
+        <div class="card"><h3>JP-DRP（.jp）</h3><p>日本知的財産仲裁センターへ申立て。①商標その他表示と同一・混同類似、②登録者に権利・正当な利益がない、③不正の目的で登録・使用、の3要件すべてが必要です。救済は<strong>移転・取消のみ</strong>で、損害賠償は対象外です。</p></div>
+        <div class="card"><h3>UDRP（.comなど）</h3><p>WIPOなどの認定機関へ申立て。商標との類似、登録者の権利・正当な利益の不存在、悪意による登録かつ使用を示す必要があります。こちらも救済は移転・取消が中心です。</p></div>
+        <div class="card"><h3>裁判</h3><p>不正競争防止法（図利加害目的のドメイン取得等：2条1項19号、周知・著名表示：1号・2号）、商標法、著作権などに基づき、差止め・損害賠償を求める道があります。相手の特定、時間、費用が課題になります。</p></div>
+        <div class="card"><h3>実例が示す分かれ目</h3><p>COCOSTORE.JPは、放棄後に旧画面を残して賭け事サイトへ誘導していたため移転裁定。JACCS・J-PHONE事件では使用差止めが認められました。逆に、図利加害目的がないとして否定された例もあります。</p></div>
+      </div>
+      <div class="callout ok">自治体の事業名・施設名で商標登録がない場合、<strong>名称だけでは取り戻せるとは限りません</strong>。旧表示の複製、誤認、誘導、リンク残存など、不正の目的を示す事実を積み上げることが重要です。個別判断は弁護士・弁理士へ。中小企業等の知財相談は<a href="https://www.inpit.go.jp/consul/chizaimadoguchi/index.html" target="_blank" rel="noopener">INPIT知財総合支援窓口</a>（0570-082100）、法的トラブルの窓口案内は法テラス（0570-078374）も利用できます。</div>
+      <p class="src">出典：JPNIC「<a href="https://www.nic.ad.jp/ja/drp/jpdrp.html" target="_blank" rel="noopener">JP-DRPとは</a>」／日本知的財産仲裁センター「<a href="https://www.ip-adr.gr.jp/service/jpdomain/qa/" target="_blank" rel="noopener">JPドメイン名紛争処理のQ&amp;A</a>」／<a href="https://www.nic.ad.jp/ja/drp/list/2023/JP2023-0013.html" target="_blank" rel="noopener">JP2023-0013裁定（COCOSTORE.JP）</a>／WIPO「<a href="https://www.wipo.int/amc/ja/domains/guide/test-ja.html" target="_blank" rel="noopener">UDRPガイド</a>」。本スライドは一般情報であり、法的助言ではありません。</p>
+    </section>
+
+    <!-- 9 -->
     <section class="slide dense" data-title="国の先行事例：廃止手順の標準化">
       <p class="kicker">先行事例・国</p>
       <h2>国でも、廃止手順が<br>標準化されています</h2>
@@ -344,7 +402,7 @@
       <p class="src">出典：デジタル庁「<a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/addca50c/20250619_resources_standard_guidelines_guideline_09.pdf" target="_blank" rel="noopener">デジタル社会推進標準ガイドライン（DS-900）</a>」／「<a href="https://www.digital.go.jp/speech/minister-250114-01" target="_blank" rel="noopener">平デジタル大臣記者会見（2025年1月14日）</a>」</p>
     </section>
 
-    <!-- 7 -->
+    <!-- 10 -->
     <section class="slide dense" data-title="自治体の先行事例：公式注意喚起と管理ルール">
       <p class="kicker">先行事例・自治体</p>
       <h2>自治体でも先行事例が<br>広がっています</h2>
@@ -369,7 +427,7 @@
       </p>
     </section>
 
-    <!-- 8 -->
+    <!-- 11 -->
     <section class="slide dense" data-title="民間の先行事例（実測）：映画公式サイトの15.1%に再登録の可能性">
       <p class="kicker">先行事例・民間（実測）</p>
       <h2>映画公式サイトの15.1%に再登録の可能性</h2>
@@ -400,7 +458,7 @@
       <p class="src">関連記事：<a href="https://news.yahoo.co.jp/articles/41637791179f71817416521d1718f10b8f45385b" target="_blank" rel="noopener">Web担当者Forumによる映画サイトのドメイン名問題の調査（邦画ヒット作10年間332本）</a>— Yahoo!ニュース掲載、2026年6月24日公開・2026年11月26日更新。</p>
     </section>
 
-    <!-- 9 -->
+    <!-- 12 -->
     <section class="slide" data-title="民間の先行事例（対策）：音楽ナタリーの「5年でリンクオフ」">
       <p class="kicker">先行事例・民間（対策）</p>
       <h2>音楽ナタリーの「5年でリンクオフ」</h2>
@@ -413,7 +471,7 @@
       <p class="src">引用元（実例記事）：音楽ナタリー「<a href="https://natalie.mu/music/news/348753" target="_blank" rel="noopener">解散から1年、ベイビーレイズJAPANラストライブより“最後の曲”を公開</a>」（記事末尾に上記の表示）。確認記録：2026年12月25日に<a href="https://natalie.mu/music/news/list/page/4370" target="_blank" rel="noopener">2019年7月1日公開の音楽記事20件</a>を確認、全件でリンク欄は名称のみ表示（他カテゴリは未確認）。</p>
     </section>
 
-    <!-- 10 -->
+    <!-- 13 -->
     <section class="slide dense" data-title="どうするべきか — 立場別の指針と対策チェックリスト">
       <p class="kicker">指針・対策</p>
       <h2>どうするべきか — 立場別に</h2>
@@ -446,7 +504,7 @@
       <p class="note">保持期間の目安は前提が異なります。DS-900の「1年以上」は政府の移行・廃止手続き、名古屋市の「3年」は自治体の管理ルール、フィッシング対策協議会の「最低10年程度」はブランド保護の目安です。</p>
     </section>
 
-    <!-- 11 -->
+    <!-- 14 -->
     <section class="slide" data-title="DIRIとは">
       <p class="kicker">DIRIとは</p>
       <h2>DIRIとは</h2>
@@ -457,7 +515,7 @@
       </div>
     </section>
 
-    <!-- 12 -->
+    <!-- 15 -->
     <section class="slide" data-title="DIRIの活動">
       <p class="kicker">活動内容</p>
       <h2>DIRIの活動</h2>
@@ -468,12 +526,12 @@
       </div>
       <p class="note" style="margin-top:18px">掲載は確認できた事実に基づき、疑い段階のものは「疑い・裏取り前」と明示して掲載しています。週次で現在の状態を再確認し、変化があれば掲載内容を見直します。</p>
       <div class="big-stat">
-        <div class="stat"><div class="n">17<small>件</small></div><div class="l">公開中の注意ページ掲載<br>（2026年12月時点）</div></div>
+        <div class="stat"><div class="n">22<small>件</small></div><div class="l">公開中の注意ページ掲載<br>（2026年12月28日時点）</div></div>
         <div class="stat"><div class="n">週次</div><div class="l">掲載先の現在の状態を<br>定期的に再確認</div></div>
       </div>
     </section>
 
-    <!-- 13 -->
+    <!-- 16 -->
     <section class="slide" data-title="活動の原則">
       <p class="kicker">原則</p>
       <h2>活動の原則</h2>
@@ -486,7 +544,7 @@
       </div>
     </section>
 
-    <!-- 14 -->
+    <!-- 17 -->
     <section class="slide dense" data-title="安心して繋がれるインターネットを、一緒に">
       <p class="kicker">まとめ</p>
       <h2>安心して繋がれるインターネットを、一緒に作りましょう。</h2>
@@ -504,7 +562,7 @@
       </div>
 
       <div class="sources">
-        <strong class="sources-head" style="color:var(--blue)">出典（国・自治体の先行事例、関連記事、対策実例／2026年12月25日確認）</strong>
+        <strong class="sources-head" style="color:var(--blue)">出典（国・自治体の先行事例、関連記事、対策実例／2026年12月25日確認。トラブル・相談・法的手段は12月28日確認）</strong>
         <span><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/addca50c/20250619_resources_standard_guidelines_guideline_09.pdf" target="_blank" rel="noopener">デジタル庁 DS-900 ガイドライン（PDF、2025年5月27日改定）</a></span>
         <span><a href="https://www.digital.go.jp/speech/minister-250114-01" target="_blank" rel="noopener">デジタル庁 平デジタル大臣記者会見（2025年1月14日）</a></span>
         <span><a href="https://news.yahoo.co.jp/articles/41637791179f71817416521d1718f10b8f45385b" target="_blank" rel="noopener">Web担当者Forum 映画サイト調査（邦画332本、Yahoo!ニュース）</a></span>
@@ -520,8 +578,14 @@
         <span><a href="https://www.city.kyoto.lg.jp/hagukumi/page/0000354889.html" target="_blank" rel="noopener">京都市 公式注意喚起</a></span>
         <span><a href="https://www.city.niigata.lg.jp/shisei/seisaku/it/keikaku/domainsaisyutoku.html" target="_blank" rel="noopener">新潟市 公式注意喚起（2026年12月11日更新）</a></span>
         <span><a href="https://www.antiphishing.jp/report/guideline/antiphishing_guideline2026.html" target="_blank" rel="noopener">フィッシング対策協議会 ガイドライン2026年度版</a></span>
+        <span><a href="https://jprs.jp/related-info/important/2025/251219.html" target="_blank" rel="noopener">JPRS ドメイン名重要ニュース（2025年）</a></span>
+        <span><a href="https://www.npa.go.jp/bureau/cyber/soudan.html" target="_blank" rel="noopener">警察庁 サイバー事案に関する相談・通報窓口</a></span>
+        <span><a href="https://www.antiphishing.jp/registration.html" target="_blank" rel="noopener">フィッシング対策協議会 報告窓口</a></span>
+        <span><a href="https://www.jpcert.or.jp/form/" target="_blank" rel="noopener">JPCERT/CC インシデント対応依頼</a></span>
+        <span><a href="https://www.nic.ad.jp/ja/drp/jpdrp.html" target="_blank" rel="noopener">JPNIC JP-DRPとは</a></span>
+        <span><a href="https://www.inpit.go.jp/consul/chizaimadoguchi/index.html" target="_blank" rel="noopener">INPIT知財総合支援窓口</a></span>
       </div>
-      <p class="date-line">2026年12月25日作成（出典は同日確認）</p>
+      <p class="date-line">2026年12月25日作成・12月28日更新（追加出典は更新日に確認）</p>
     </section>
 
   </main>
@@ -536,7 +600,7 @@
     <a class="site-link" href="../">← DIRIサイトへ戻る</a>
     <a class="site-link" href="../../report/">注意情報</a>
     <button id="prev" type="button">← 前へ</button>
-    <span class="counter" id="counter">1 / 14</span>
+    <span class="counter" id="counter">1 / 17</span>
     <button id="next" type="button">次へ →</button>
     <button id="toggleOv" type="button" aria-pressed="false">一覧</button>
   </nav>
