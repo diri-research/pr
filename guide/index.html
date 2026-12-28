@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e2a52">
+<meta name="description" content="DIRI（Domain Integrity Research Initiative）は、失効ドメインの再登録・転用によるリンク先の変化を調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。意図しない誘導の仕組み、トラブル、相談先、対策を解説します。">
+<title>失効ドメイン転用とリンクの安全 — 解説 | DIRI</title>
+<link rel="canonical" href="https://diri-research.github.io/pr/guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="失効ドメイン転用とリンクの安全 — 解説 | DIRI">
+<meta property="og:description" content="DIRI（Domain Integrity Research Initiative）は、失効ドメインの再登録・転用によるリンク先の変化を調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。">
+<meta property="og:url" content="https://diri-research.github.io/pr/guide/">
+<style>
+:root{--ink:#17233a;--muted:#3f4d63;--navy:#0e2a52;--link:#0a4d9e;--accent:#1d5fb8;--tint:#edf3fa;--border:#a9bed6;--focus:#b26a00;--warn-bg:#fdf3e0;--warn:#7c4a03}
+*{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic","Noto Sans JP",sans-serif;font-size:18px;line-height:1.85}
+a{color:var(--link);text-decoration:underline;text-underline-offset:.2em}a:hover{background:var(--tint)}a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.container{max-width:48rem;margin:0 auto;padding:0 1.25rem}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:.75rem 1.25rem;font-weight:700}.skip-link:focus{left:0}
+.site-header{border-bottom:3px solid var(--navy)}.header-inner{max-width:48rem;margin:0 auto;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.5rem}
+.brand{color:var(--navy);text-decoration:none;font-size:1.6rem;font-weight:800;letter-spacing:.04em}.brand-full{color:var(--muted);font-size:.95rem;font-weight:600}
+.site-nav{display:flex;flex-wrap:wrap;gap:.25rem .5rem;margin-left:auto}.site-nav a{padding:.5rem .7rem;font-size:1rem;font-weight:700}
+.hero{background:var(--tint);border-bottom:1px solid var(--border)}.hero .container{padding-top:3rem;padding-bottom:3rem}
+.hero-label{margin:0 0 1rem;color:var(--navy);font-weight:700}h1{margin:0 0 1.25rem;color:var(--navy);font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.4;text-wrap:balance}
+.hero-lead{margin:0 0 1rem;font-size:1.15rem}.meta{color:var(--muted);font-size:1rem;margin:0}
+main section{padding:2.5rem 0 .5rem}h2{margin:0 0 1.25rem;padding-left:.8rem;border-left:6px solid var(--accent);color:var(--navy);font-size:1.6rem;line-height:1.45}
+h3{margin:1.75rem 0 .4rem;color:var(--navy);font-size:1.2rem;line-height:1.5}p{margin:0 0 1.1rem}ul,ol{margin:0 0 1.1rem;padding-left:1.5rem}li{margin-bottom:.7rem}li::marker{color:var(--navy);font-weight:700}
+.note,.warn{border:1px solid var(--border);border-radius:.6rem;padding:1rem 1.25rem;margin:0 0 1.1rem;background:var(--tint)}.warn{background:var(--warn-bg);border-color:#d9b36c;color:var(--ink)}.note p:last-child,.warn p:last-child{margin-bottom:0}
+.toc{border:2px solid var(--border);border-radius:.8rem;padding:1.25rem 1.5rem;margin:2rem 0 0}.toc h2{border:0;padding:0;font-size:1.25rem;margin-bottom:.75rem}.toc ol{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:0 0 1.1rem}.card{border:2px solid var(--border);border-radius:.8rem;padding:1.1rem 1.25rem}.card h3{margin-top:0}.card p:last-child{margin-bottom:0}
+.steps{list-style:none;padding:0}.steps li{display:flex;gap:1rem;align-items:flex-start;border:2px solid var(--border);border-radius:.8rem;padding:1.1rem 1.25rem;margin-bottom:1rem}
+.step-number{flex:0 0 auto;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}.steps h3{margin-top:0}.steps p{margin:0}
+table{border-collapse:collapse;width:100%;margin:0 0 1.1rem;font-size:1rem;line-height:1.7}th,td{border:1px solid var(--border);padding:.7rem .8rem;text-align:left;vertical-align:top}th{background:var(--tint);color:var(--navy)}
+.big{font-size:2rem;font-weight:800;color:var(--navy);line-height:1.3}
+.sources{font-size:1rem;line-height:1.75}.sources li{margin-bottom:.5rem;overflow-wrap:anywhere}
+.site-footer{background:var(--navy);color:#fff;margin-top:3rem}.site-footer .container{padding-top:2rem;padding-bottom:2rem}.site-footer p{margin:0 0 .4rem}.footer-brand{font-size:1.3rem;font-weight:800}
+@media print{.site-nav,.skip-link{display:none}body{font-size:12pt}a{color:var(--ink)}main section{padding-top:1.5rem}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+<header class="site-header"><div class="header-inner">
+<a class="brand" href="../">DIRI</a><span class="brand-full">Domain Integrity Research Initiative</span>
+<nav class="site-nav" aria-label="メインナビゲーション">
+<a href="../#about">DIRIについて</a><a href="./" aria-current="page">解説</a><a href="../slides/">研修用スライド</a><a href="https://diri-research.github.io/report/">注意情報</a><a href="../#contact">連絡先</a>
+</nav></div></header>
+
+<main id="main">
+<div class="hero"><div class="container">
+<p class="hero-label">解説 — 失効ドメインの再登録・転用によるリンク先の変化</p>
+<h1>そのリンク、今も同じ場所を指していますか？</h1>
+<p class="hero-lead">昔の記事、リンク集、ブックマークに残ったリンクは、リンク先が変わってもそのまま残ります。公式サイトだったはずのドメインが、いつの間にかまったく無関係なサイトになっている——そんなことが実際に起きています。</p>
+<p>DIRI（Domain Integrity Research Initiative）は、失効ドメインの再登録・転用によって起きるリンク先の変化を調査する、個人のセキュリティ研究者による独立した調査プロジェクトです。企業・団体・行政機関とは関係ありません。</p>
+<p class="meta">対象：自治体・企業等のドメイン管理者、リンクを張るメディア・サイト管理者、一般の閲覧者<br>2026年12月25日作成・12月28日更新（出典は各節に記載）</p>
+<nav class="toc" aria-label="目次"><h2>目次</h2><ol>
+<li><a href="#mechanism">意図しない誘導が起きる仕組み</a></li>
+<li><a href="#destinations">誘導先は、さまざまです</a></li>
+<li><a href="#premise">大事な前提 — 再登録そのものは不正とは限りません</a></li>
+<li><a href="#trouble">起こりうるトラブル</a></li>
+<li><a href="#response">見つけたら、まず「止血・記録・使い分け」</a></li>
+<li><a href="#legal">取り戻す・止める手段と、その限界</a></li>
+<li><a href="#precedents">先行事例 — 国・自治体・民間</a></li>
+<li><a href="#actions">どうするべきか — 立場別に</a></li>
+<li><a href="#diri">DIRIとは・活動・原則</a></li>
+<li><a href="#sources">出典</a></li>
+</ol></nav>
+</div></div>
+
+<section id="mechanism"><div class="container">
+<h2>意図しない誘導が起きる仕組み</h2>
+<ol class="steps">
+<li><span class="step-number" aria-hidden="true">1</span><div><h3>公式ドメインが失効・廃止される</h3><p>企業・団体・施設・作品などの公式ドメインが、更新忘れで失効したり、意図的に廃止・手放されたりします。どちらの場合も、同じことが起こります。</p></div></li>
+<li><span class="step-number" aria-hidden="true">2</span><div><h3>第三者が再登録する</h3><p>空いたドメインを第三者が取得し、以前とは別の用途のサイトになります。</p></div></li>
+<li><span class="step-number" aria-hidden="true">3</span><div><h3>古いリンクが誘導する</h3><p>古い記事やリンク集に残ったリンクから、閲覧者が意図せず無関係なサイトへたどり着きます。</p></div></li>
+</ol>
+<p>リンクを張った側も、クリックした側も、悪意はありません。それでも誘導は起きてしまいます。</p>
+</div></section>
+
+<section id="destinations"><div class="container">
+<h2>誘導先は、さまざまです</h2>
+<p>以下は、DIRIの掲載事例、自治体の公式注意喚起、映画公式サイト調査の内訳で確認されている例です。DIRIの掲載事例だけの内訳ではありません。</p>
+<div class="cards">
+<div class="card"><h3>成人向けサイト</h3><p>公式情報のつもりで開いた先が、成人向けコンテンツだった、というケース。</p></div>
+<div class="card"><h3>オンラインカジノ誘導</h3><p>ギャンブル関連サイトへの誘導ページに変わっているケース。</p></div>
+<div class="card"><h3>模倣サイト</h3><p>元の組織に似せた画面が表示される例が、奈良県・京都市の公式注意喚起で確認されています。</p></div>
+<div class="card"><h3>ドメイン販売中</h3><p>「このドメインは販売中です」という表示に変わっているケース。</p></div>
+</div>
+<p>また、旧ドメインのメールアドレス宛の送信先が変わってしまう可能性も考えられます（実際に届くかどうかは、ケースによります）。</p>
+</div></section>
+
+<section id="premise"><div class="container">
+<h2>大事な前提 — 再登録そのものは、不正とは限りません</h2>
+<p>失効したドメインを再登録し、新しい用途で使うこと自体は、正当な行為であり得ます。</p>
+<div class="note"><p>DIRIは、調査対象のサイトや運営者を非難・評価しません。問題は「意図しない誘導」です。古いリンクを残したままにしないこと——それが、リンク元と閲覧者の双方を守ります。</p></div>
+</div></section>
+
+<section id="trouble"><div class="container">
+<h2>起こりうるトラブルは、サイトだけではありません</h2>
+<p>リンク・ブックマーク・検索エンジンの評価が残るため、旧運営者と無関係でも「公式の続き」に見えることがあります。</p>
+<div class="cards">
+<div class="card"><h3>閲覧者の被害</h3><p>旧公式画面を模倣したサイト、フィッシング、偽通販、マルウェア配布、アダルト・ギャンブル誘導など。子ども、患者、申込者など、急いで情報を探す人ほど誤認しやすくなります。</p></div>
+<div class="card"><h3>旧運営者の信用・対応負担</h3><p>名称・ロゴ・旧画面の複製による信用毀損、苦情や問い合わせの集中、検索結果の汚染。注意喚起やリンク削除依頼にも、時間と費用がかかります。</p></div>
+<div class="card"><h3>メール・アカウントの乗っ取り</h3><p>同じメールアドレスを再作成されると、なりすまし送信や旧アドレス宛メールの受信が起こり得ます。パスワード再設定に使われれば、SNSやクラウドのアカウント乗っ取り、情報漏えいにつながるおそれがあります。</p></div>
+<div class="card"><h3>直せない経路・周辺への波及</h3><p>配布済みの印刷物・QRコード、ダウンロード済みPDF、旧バージョンのアプリ内リンクなどは、後から直しきれません。サブドメインやDNS設定の残存、ネームサーバーホストとしての利用がないかも点検が必要です。</p></div>
+</div>
+<div class="warn"><p><strong>特に危険な組み合わせ：</strong>旧公式表示の複製 ＋ 個人情報・決済の入力や外部誘導 ＋ 信頼できるサイトからのリンク残存。</p></div>
+<p>出典：JPRS「<a href="https://jprs.jp/related-info/important/2025/251219.html">ドメイン名重要ニュース（2025年）</a>」／JPRS「<a href="https://jprs.jp/registration/suspended/presentation20210304.pdf">ドメイン名の廃止にあたっての注意</a>」</p>
+</div></section>
+
+<section id="response"><div class="container">
+<h2>見つけたら、まず「止血・記録・使い分け」</h2>
+<h3>1. 自組織で即時対応</h3>
+<ul>
+<li>公式サイト・SNSで「旧ドメインは無関係」と注意喚起し、入力・送金を止める</li>
+<li>自組織のリンクを解除し、リンク元へ削除を依頼する</li>
+<li>URL、画面、確認日時、遷移先、問い合わせ内容を記録する（入力や購入はしない）</li>
+<li>旧メールアドレス宛の送信を止め、そのアドレスで登録したサービスの連絡先を変更・削除する</li>
+<li>登録者への連絡は、証拠保全と専門家相談の後に行う方が安全な場合があります</li>
+</ul>
+<h3>2. 被害・犯罪のおそれ</h3>
+<ul>
+<li>入力・送金してしまったら、まず金融機関・カード会社へ連絡する</li>
+<li>警察：<a href="https://www.npa.go.jp/bureau/cyber/soudan.html">警察庁サイバー事案相談窓口</a>、警察相談専用電話 #9110（緊急時は110番）</li>
+<li>消費生活のトラブル：消費者ホットライン 188</li>
+<li>技術的な相談：<a href="https://www.ipa.go.jp/security/anshin/">IPA情報セキュリティ安心相談窓口</a> 03-5978-7509</li>
+</ul>
+<h3>3. 停止・情報共有の依頼</h3>
+<ul>
+<li>フィッシング：<a href="https://www.antiphishing.jp/registration.html">フィッシング対策協議会へ報告</a></li>
+<li>フィッシング・マルウェア等の閉鎖調整：<a href="https://www.jpcert.or.jp/form/">JPCERT/CCインシデント対応依頼</a></li>
+<li>ブラウザの警告表示、ホスティング事業者・レジストラのabuse窓口への報告も併用する</li>
+<li>ただし、違法・有害情報全般の削除や法的対応の代行は、JPCERT/CCの対象外です</li>
+</ul>
+<div class="note"><p>窓口ごとにできることが違います。相談＝助言、報告＝情報共有、閉鎖依頼＝管理者への連絡、紛争処理＝移転・取消、裁判＝差止め・損害賠償です。目的に合う窓口を組み合わせてください。</p></div>
+</div></section>
+
+<section id="legal"><div class="container">
+<h2>取り戻す・止める手段には、要件と限界があります</h2>
+<div class="cards">
+<div class="card"><h3>JP-DRP（.jp）</h3><p>日本知的財産仲裁センターへ申立て。①商標その他表示と同一・混同類似、②登録者に権利・正当な利益がない、③不正の目的で登録または使用、の3要件すべてが必要です。救済は移転・取消のみで、損害賠償は対象外です。</p></div>
+<div class="card"><h3>UDRP（.comなど）</h3><p>WIPOなどの認定機関へ申立て。商標との類似、登録者の権利・正当な利益の不存在、悪意による登録かつ使用を示す必要があります。こちらも救済は移転・取消のみです。</p></div>
+<div class="card"><h3>裁判</h3><p>不正競争防止法（図利加害目的のドメイン取得等：2条1項19号、周知・著名表示：1号・2号）、商標法、著作権などに基づき、差止め・損害賠償を求める道があります。相手の特定、時間、費用が課題になります。</p></div>
+</div>
+<h3>実例が示す分かれ目</h3>
+<p>COCOSTORE.JPは、放棄後に旧画面を複製して賭け事サイトへ誘導していたため移転裁定。JACCS・J-PHONE事件では使用差止めが認められました。逆に、mp3.co.jp事件では図利加害目的が認められず、差止請求権がないと確認されました。</p>
+<p>自治体の事業名・施設名で商標登録がない場合、名称だけでは取り戻せるとは限りません。旧表示の複製、誤認、誘導、リンク残存など、不正の目的を示す事実を積み上げることが重要です。個別判断は弁護士・弁理士へ。中小企業等の知財相談は<a href="https://www.inpit.go.jp/consul/chizaimadoguchi/index.html">INPIT知財総合支援窓口</a>（0570-082100）、法的トラブルの窓口案内は法テラス（0570-078374）も利用できます。</p>
+<p>出典：JPNIC「<a href="https://www.nic.ad.jp/ja/drp/jpdrp.html">JP-DRPとは</a>」／日本知的財産仲裁センター「<a href="https://www.ip-adr.gr.jp/service/jpdomain/qa/">JPドメイン名紛争処理のQ&amp;A</a>」／<a href="https://www.nic.ad.jp/ja/drp/list/2023/JP2023-0013.html">JP2023-0013裁定（COCOSTORE.JP）</a>／WIPO「<a href="https://www.wipo.int/amc/ja/domains/guide/test-ja.html">UDRPガイド</a>」。本ページは一般情報であり、法的助言ではありません。</p>
+</div></section>
+
+<section id="precedents"><div class="container">
+<h2>先行事例 — 国・自治体・民間</h2>
+<h3>国でも、廃止手順が標準化されています</h3>
+<p>DS-900は政府機関向けのガイドラインで、自治体には義務ではなく前例としての参照です。</p>
+<ul>
+<li><strong>デジタル庁ガイドライン（DS-900）</strong>「Webサイト等の整備及び廃止に係るドメイン管理ガイドライン」（2025年5月27日改定）：政府ドメインの集約化を要請。移行・廃止時は運用停止を案内し、旧ドメインを1年以上運用・保持してから廃止手続へ。CNAME／A／AAAA／NS／MX等のDNSレコード削除漏れ防止を明記。</li>
+<li><strong>2025年1月、全府省庁へ要請</strong>：go.jpドメインの閉鎖時対策の不備により、第三者が不正利用できる状態になっていた事案を受け、デジタル庁と内閣サイバーセキュリティセンターが全府省庁へ状況確認と対策実施を要請。ガイドライン改定も検討されました。平デジタル大臣は2025年1月時点で、悪用事例は把握していないと述べています。</li>
+</ul>
+<div class="note"><p><strong>自治体への示唆：</strong>新規サイトは集約ドメイン配下に置き、廃止時は案内・一定期間の保持・DNS整理までを手順化できます。国に前例があるため、ゼロから制度設計する必要はありません。</p></div>
+<p>出典：デジタル庁「<a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/addca50c/20250619_resources_standard_guidelines_guideline_09.pdf">デジタル社会推進標準ガイドライン（DS-900）</a>」／「<a href="https://www.digital.go.jp/speech/minister-250114-01">平デジタル大臣記者会見（2025年1月14日）</a>」</p>
+
+<h3>自治体でも先行事例が広がっています</h3>
+<ul>
+<li><strong>福岡県</strong>（2026年11月26日時点の一覧で8件）：県・関連団体が過去に使用し、第三者が取得したドメインを、旧サイト名・閉鎖日・所管所属とともに一覧化。リンク解除を依頼し、継続確認して随時更新すると明記しています。</li>
+<li><strong>奈良県</strong>（2件・2026年11月27日発表）：旧サイトを模倣した画面が表示される例を報告。県は自サイト・SNSのリンク削除、Googleセーフブラウジングへの報告、リンク・ブックマーク削除の呼びかけを実施。不正な転送は未検出とも明記しています。</li>
+<li><strong>名古屋市</strong>（5件・2026年3月30日更新）：廃止ドメインの第三者取得を一覧化。再発防止として、2027年4月1日以降閉鎖分から、閉鎖後3年間ドメインを管理するルールを定めています（ScanNetSecurity報道による）。</li>
+<li><strong>京都市・福井県</strong>（京都市2026年6月10日ページ日付／福井県2026年11月26日最終更新日）：京都市は現行サイトと似たレイアウトで公開されている例を注意喚起し、現行のlg.jpドメインを併記。福井県は転売目的の第三者に取得されたと明記し、リンク削除を依頼しています。</li>
+</ul>
+<p>新潟県・愛知県・宮崎県（2026年5月22日発表）・新潟市（2026年12月11日更新）などでも同型の公式一覧が公開されています。実施しやすい型として、名古屋市の閉鎖後3年管理、新潟県・新潟市のlg.jp原則と旧ドメインの一定期間保持が参考になります。なお、件数は各時点のもので、今後変わる可能性があります。</p>
+
+<h3>映画公式サイトの15.1%に再登録の可能性</h3>
+<p>Web担当者Forumの調査（DIRIの調査ではありません）では、2016〜2025年公開で興行収入10億円以上、公式サイトがある邦画332本を対象に、ドメイン登録日が映画公開日より新しいものを第三者再登録として数えています。</p>
+<p><span class="big">15.1%</span><br>全体：50本で、公式サイトのドメインが第三者に再登録された可能性が高い。2017年公開作は42.1%（16/38本）、2016年公開作は30.2%（13/43本）でした。</p>
+<table><caption>再登録の可能性が高い50件の内訳</caption>
+<tr><th scope="row">コンテンツ消滅</th><td>17</td></tr>
+<tr><th scope="row">ドメイン転売</th><td>14</td></tr>
+<tr><th scope="row">オンラインカジノ</th><td>6</td></tr>
+<tr><th scope="row">アフィリエイト（成人向け電子コミック誘導）</th><td>1</td></tr>
+<tr><th scope="row">その他</th><td>12</td></tr></table>
+<div class="note"><p><strong>構造の教訓：</strong>ワーナー・ブラザースは各映画サイトを独立ドメインではなく自社公式サイト配下で制作し、再登録は0件（対象29本）。東映も親ドメイン一括管理で2件（対象29本）と少なくなっています。作品・キャンペーンごとに独立ドメインを取らず、親ドメイン配下に置く設計が有効です。</p></div>
+<p>関連記事：<a href="https://news.yahoo.co.jp/articles/41637791179f71817416521d1718f10b8f45385b">Web担当者Forumによる映画サイトのドメイン名問題の調査（邦画ヒット作10年間332本）</a> — Yahoo!ニュース掲載、2026年6月24日公開・2026年11月26日更新。</p>
+
+<h3>音楽ナタリーの「5年でリンクオフ」</h3>
+<p>音楽ナタリーでは、公開から5年以上経過した記事でリンク欄が名称のみ表示になります（2026年12月25日に2019年7月1日公開の音楽記事20件で確認。他カテゴリ・本文中リンクは未確認）。</p>
+<blockquote><p>「※記事公開から5年以上経過しているため、セキュリティ考慮の上、リンクをオフにしています。」</p></blockquote>
+<p><strong>なぜ効くのか：</strong>個別のリンクを点検し続けなくても、一律に意図しない誘導を止められます。名称が残るので、記事の記録性も保てます。</p>
+<p><strong>留意点：</strong>「何年で切るか」は媒体ごとに決める必要があります。また、URLのテキスト表記そのものも誘導になり得る点に注意が必要です。</p>
+<p>引用元：音楽ナタリー「<a href="https://natalie.mu/music/news/348753">解散から1年、ベイビーレイズJAPANラストライブより“最後の曲”を公開</a>」。確認記録：2026年12月25日に<a href="https://natalie.mu/music/news/list/page/4370">2019年7月1日公開の音楽記事20件</a>を確認、全件でリンク欄は名称のみ表示（他カテゴリは未確認）。</p>
+</div></section>
+
+<section id="actions"><div class="container">
+<h2>どうするべきか — 立場別に</h2>
+<p>国・自治体・民間に前例があるため、既存の型をそのまま採用できます。まずは自組織の立場に合うものから始めてください。</p>
+<h3>ドメインを持つ側</h3>
+<ul>
+<li>原則は継続。使ったドメインは、すぐ手放さないことが最も有効です</li>
+<li>やむを得ず廃止する場合も、サービス終了後、最低10年程度の継続が目安とされています（<a href="https://www.antiphishing.jp/report/guideline/antiphishing_guideline2026.html">フィッシング対策協議会ガイドライン2026年度版</a>）</li>
+<li>自治体の実例として、名古屋市は2027年4月1日以降閉鎖分から閉鎖後3年管理をルール化しています（<a href="https://news.yahoo.co.jp/articles/92b4806ef618f5686cab5e65ce2e0a3fa4028ada">ScanNetSecurity報道</a>）。期間は組織の事情に応じて明文化することが重要です</li>
+<li>自治体は原則lg.jp（教育機関はed.jp）のサブドメインを使う（新潟県・新潟市の公式ページが出典）</li>
+<li>作品・キャンペーンごとに独立ドメインを取らず、親ドメインのサブドメイン／配下パスに置く（映画公式サイト調査でも、ワーナー・ブラザースはこの構造で再登録0件（対象29本）でした）</li>
+<li>廃止時は事前周知、リンク元への削除依頼、公式注意喚起ページの公開と随時更新を</li>
+<li>旧ドメイン宛メールが第三者に届く可能性にも注意。連絡先として残っている場合は、変更と周知を</li>
+</ul>
+<h3>リンクを張る側</h3>
+<ul>
+<li>古い外部リンクを定期的に点検する</li>
+<li>一定期間が過ぎた外部リンクは無効化する（ナタリー方式。リンク先の名称だけを残す形がおすすめです）</li>
+<li>無効化した理由を表示する（閲覧者が「なぜ開けないのか」を理解できます）</li>
+<li>URLのテキスト表記にも注意する（リンクでなくても、表記そのものが誘導になり得ます）</li>
+<li>注意喚起が出たら、速やかにリンクを解除する</li>
+<li>自組織のドメインを失効させない。廃止する場合は、注意喚起とリンク先への周知を</li>
+</ul>
+<h3>閲覧者</h3>
+<ul>
+<li>古いブックマークや検索結果から開いたサイトが、今も公式とは限りません</li>
+<li>個人情報を入力する前に、現在の公式ドメイン（lg.jpなど）を確認する</li>
+<li>公式サイトに似せた模倣画面に注意する</li>
+<li>旧アドレスへ個人情報を送らない。旧ドメイン宛メールが第三者に届く可能性にも注意を</li>
+</ul>
+<div class="note"><p>保持期間の目安は前提が異なります。DS-900の「1年以上」は政府の移行・廃止手続き、名古屋市の「3年」は自治体の管理ルール、フィッシング対策協議会の「最低10年程度」はブランド保護の目安です。</p></div>
+</div></section>
+
+<section id="diri"><div class="container">
+<h2>DIRIとは・活動・原則</h2>
+<p>DIRI（Domain Integrity Research Initiative）は、個人のセキュリティ研究者による独立した調査プロジェクトです。企業・団体・行政機関とは関係ありません。目的は、Web上のリンクの信頼性を守り、意図しない外部サイトへの誘導を減らすことです。公式キャラクターの水谷 六花（みずや りっか）が、注意喚起と活動紹介を案内します。</p>
+<h3>活動</h3>
+<ul>
+<li><strong>調査する</strong> — 公開情報から、ドメインの用途変化を調査します。</li>
+<li><strong>記録・公開する</strong> — 確認できた事実を記録・公開し、リンク元管理者が判断できるようにします。掲載は確認できた事実に基づき、疑い段階のものは「疑い・裏取り前」と明示します。</li>
+<li><strong>通知する</strong> — 必要に応じて、リンク元管理者へ簡潔に、無料でお知らせします。対応を強制することはありません。</li>
+</ul>
+<p>週次で現在の状態を再確認し、変化があれば掲載内容を見直します。現在の掲載事例は<a href="https://diri-research.github.io/report/">注意情報ページ</a>をご確認ください。個別ドメインへの直接リンクは、誘導を防ぐため意図的に置いていません。</p>
+<h3>原則</h3>
+<ul>
+<li><strong>客観的な公開情報に基づく</strong> — 検証可能な公開情報を根拠とし、推測と確認できた事実を分けます。</li>
+<li><strong>中立的な情報提供</strong> — 調査対象を非難・評価せず、確認できた状況と起こりうる問題だけを伝えます。</li>
+<li><strong>適切な通知</strong> — 対象URLと確認できた状況を、簡潔に管理者へお知らせします。</li>
+<li><strong>調査対象への配慮</strong> — 公開情報のみを使い、不要なアクセスや負荷を避け、個人情報に配慮します。</li>
+<li><strong>誤り・変化が分かれば訂正する</strong> — 間違いや状況の変化が確認できたら、記録を訂正・更新します。</li>
+</ul>
+<div class="note"><p>古いリンクをひとつ見直すことが、誰かの意図しない誘導を防ぎます。研修で使う場合は、要点と演習をまとめた<a href="../slides/">内部研修用スライド</a>もご利用ください。</p></div>
+</div></section>
+
+<section id="sources"><div class="container">
+<h2>出典</h2>
+<p>国・自治体の先行事例、関連記事、対策実例は2026年12月25日確認。トラブル・相談・法的手段は12月28日確認。</p>
+<ul class="sources">
+<li><a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/addca50c/20250619_resources_standard_guidelines_guideline_09.pdf">デジタル庁 DS-900 ガイドライン（PDF、2025年5月27日改定）</a></li>
+<li><a href="https://www.digital.go.jp/speech/minister-250114-01">デジタル庁 平デジタル大臣記者会見（2025年1月14日）</a></li>
+<li><a href="https://news.yahoo.co.jp/articles/41637791179f71817416521d1718f10b8f45385b">Web担当者Forum 映画サイト調査（邦画332本、Yahoo!ニュース）</a></li>
+<li><a href="https://natalie.mu/music/news/348753">音楽ナタリー 実例記事（リンクオフ表示例）</a>／<a href="https://natalie.mu/music/news/list/page/4370">確認記録（2019年7月1日公開の音楽記事一覧）</a></li>
+<li><a href="https://www.pref.fukuoka.lg.jp/contents/releasedomain.html">福岡県 公式注意喚起</a></li>
+<li><a href="https://www.pref.nara.lg.jp/n002/p151372.html">奈良県 公式注意喚起</a></li>
+<li><a href="https://www.pref.niigata.lg.jp/sec/ict/drop-catch.html">新潟県 公式注意喚起</a></li>
+<li><a href="https://www.pref.aichi.jp/soshiki/digital/releasedomain.html">愛知県 公式注意喚起</a></li>
+<li><a href="https://www.pref.miyazaki.lg.jp/kohosenryaku/press/2026/05/20260521130422.html">宮崎県 公式注意喚起（2026年5月22日発表）</a></li>
+<li><a href="https://www.pref.fukui.lg.jp/doc/kodomo/domein.html">福井県 公式注意喚起</a></li>
+<li><a href="https://www.city.nagoya.jp/about/1048296.html">名古屋市 公式注意喚起</a></li>
+<li><a href="https://news.yahoo.co.jp/articles/92b4806ef618f5686cab5e65ce2e0a3fa4028ada">ScanNetSecurity 名古屋市報道（Yahoo!ニュース）</a></li>
+<li><a href="https://www.city.kyoto.lg.jp/hagukumi/page/0000354889.html">京都市 公式注意喚起</a></li>
+<li><a href="https://www.city.niigata.lg.jp/shisei/seisaku/it/keikaku/domainsaisyutoku.html">新潟市 公式注意喚起（2026年12月11日更新）</a></li>
+<li><a href="https://www.antiphishing.jp/report/guideline/antiphishing_guideline2026.html">フィッシング対策協議会 ガイドライン2026年度版</a></li>
+<li><a href="https://jprs.jp/related-info/important/2025/251219.html">JPRS ドメイン名重要ニュース（2025年）</a></li>
+<li><a href="https://jprs.jp/registration/suspended/presentation20210304.pdf">JPRS ドメイン名の廃止にあたっての注意</a></li>
+<li><a href="https://www.npa.go.jp/bureau/cyber/soudan.html">警察庁 サイバー事案に関する相談・通報窓口</a></li>
+<li><a href="https://www.ipa.go.jp/security/anshin/">IPA情報セキュリティ安心相談窓口</a></li>
+<li><a href="https://www.antiphishing.jp/registration.html">フィッシング対策協議会 報告窓口</a></li>
+<li><a href="https://www.jpcert.or.jp/form/">JPCERT/CC インシデント対応依頼</a></li>
+<li><a href="https://www.nic.ad.jp/ja/drp/jpdrp.html">JPNIC JP-DRPとは</a></li>
+<li><a href="https://www.ip-adr.gr.jp/service/jpdomain/qa/">日本知的財産仲裁センター JPドメイン名紛争処理のQ&amp;A</a></li>
+<li><a href="https://www.nic.ad.jp/ja/drp/list/2023/JP2023-0013.html">JP2023-0013裁定（COCOSTORE.JP）</a></li>
+<li><a href="https://www.wipo.int/amc/ja/domains/guide/test-ja.html">WIPO UDRPガイド</a></li>
+<li><a href="https://www.inpit.go.jp/consul/chizaimadoguchi/index.html">INPIT知財総合支援窓口</a></li>
+</ul>
+<p class="meta">2026年12月25日作成・12月28日更新。本ページは一般情報であり、法的助言ではありません。</p>
+</div></section>
+</main>
+
+<footer class="site-footer"><div class="container">
+<p class="footer-brand">DIRI</p>
+<p>Domain Integrity Research Initiative</p>
+<p>個人のセキュリティ研究者による独立した調査プロジェクト</p>
+</div></footer>
+</body>
+</html>
