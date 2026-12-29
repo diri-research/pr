@@ -8,6 +8,7 @@ Outputs:
                       (done by the GitHub Actions workflow / locally)
 
 Edit slides.json, then run:  python3 build_materials.py
+The GitHub Actions workflow regenerates and commits all three formats.
 """
 import html
 import json
