@@ -218,7 +218,7 @@ WARN_LINE = "D9B36C"
 OK = "14532D"
 OK_BG = "E7F4EC"
 OK_LINE = "9FC7AE"
-FONT = "Yu Gothic"
+FONT = "Noto Sans CJK JP"  # JP glyphs in LibreOffice PDF; PowerPoint falls back to a Japanese font
 
 
 def build_pptx():
@@ -266,6 +266,10 @@ def build_pptx():
         else:
             shape.line.fill.background()
         shape.shadow.inherit = False
+        # LibreOffice renders a preset shadow unless effectLst is explicitly empty
+        sp_pr = shape._element.spPr
+        effect_lst = sp_pr.makeelement(qn("a:effectLst"), {})
+        sp_pr.append(effect_lst)
         return shape
 
     def text(slide, x, y, w, h, runs, size=20, bold=False, color=INK,
