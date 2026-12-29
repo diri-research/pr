@@ -11,227 +11,222 @@
 <meta property="og:title" content="スライド — 失効ドメイン転用とリンク管理 | DIRI">
 <meta property="og:description" content="DIRI（Domain Integrity Research Initiative）は、失効ドメインの再取得・転用によるリンク先の変化を公開情報で調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。">
 <meta property="og:url" content="https://diri-research.github.io/pr/slides/">
+<!-- reveal.js 6.0.2 (MIT License), loaded from the jsDelivr CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/theme/white.css">
 <style>
-:root{--blue:#0b2447;--sky:#5b9ce6;--pale:#edf3fa;--bg:#e3ecf7;--ink:#17233a;--sub:#3f4d63;--line:#b9cadd;--link:#0a4d9e;--warn-bg:#fdf3e0;--ok:#14532d;--ok-bg:#e7f4ec}
-*{box-sizing:border-box}html,body{margin:0;padding:0}
-body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;background:radial-gradient(circle at 90% 0%,rgba(91,156,230,.35),transparent 26rem),linear-gradient(160deg,#d7e5f4,var(--bg) 55%,#eef3fa);color:var(--ink);font-weight:500;height:100dvh;overflow:hidden}
-body.overview-on{height:auto;overflow:auto}
-a{color:var(--link);text-decoration:underline;text-underline-offset:2px}:focus-visible{outline:3px solid #b45309;outline-offset:2px}
-.progress{position:fixed;top:0;left:0;height:4px;background:var(--blue);width:8%;z-index:40;transition:width .35s ease}
-.deck{height:100dvh;display:flex;flex-direction:column}body.overview-on .deck{height:auto;min-height:100dvh}
-.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px 20px 6px}
-.slide{display:none;width:min(1180px,100%,calc((100dvh - 156px)*16/9));aspect-ratio:16/9;background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(22px,min(3.4vw,5dvh),40px) clamp(28px,4vw,52px);box-shadow:0 18px 48px rgba(11,36,71,.18);position:relative;overflow-y:auto;overflow-x:hidden}
-.slide.active{display:flex;flex-direction:column;animation:in .4s ease}.slide.cover.active{justify-content:safe center}
-@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.slide.active{animation:none}.progress{transition:none}}
-.slide::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:linear-gradient(90deg,var(--blue),var(--sky))}
-.kicker{font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--blue);margin:0 0 10px}
-h1{font-size:clamp(34px,min(5vw,7.6dvh),56px);line-height:1.3;margin:0 0 16px}h2{font-size:clamp(25px,min(3.4vw,5.4dvh),38px);line-height:1.35;margin:0 0 16px}h3{font-size:clamp(17px,min(2vw,3dvh),21px);margin:0 0 8px;color:var(--blue)}
-.lead{font-size:clamp(15.5px,min(1.9vw,2.9dvh),19.5px);line-height:1.75;color:var(--sub);margin:0}.note{font-size:14px;line-height:1.65;color:var(--sub);margin-top:14px}
-.cover-inner{max-width:880px;margin:0 auto;text-align:center}.brand{font-size:clamp(24px,min(3vw,4.6dvh),34px);font-weight:800;letter-spacing:.34em;text-indent:.34em;color:var(--blue);margin:0 0 6px}
-.brand-sub{font-size:14px;letter-spacing:.14em;color:var(--sub);margin:0}.cover-rule{width:64px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--sky));margin:22px auto}
-.badge{display:inline-block;background:var(--pale);border:1px solid var(--line);color:var(--blue);font-weight:800;border-radius:999px;padding:6px 16px;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:6px}
-.card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff;box-shadow:0 6px 20px rgba(11,36,71,.08)}.card p{margin:0;line-height:1.7;color:var(--sub);font-size:clamp(14px,min(1.7vw,2.6dvh),17px)}
-.num{font-size:clamp(28px,min(4vw,6dvh),44px);font-weight:800;color:var(--blue);line-height:1.2}
-ul.big{font-size:clamp(16px,min(2.1vw,3.2dvh),22px);line-height:1.75;margin:0;padding-left:1.4em}ul.big li{margin-bottom:.55em}
-.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin-top:8px}.flow .arrow{align-self:center;font-size:28px;font-weight:800;color:var(--blue)}
-.trainer{margin-top:auto;background:var(--ok-bg);border:1px solid #9fc7ae;border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.65}.trainer strong{color:var(--ok)}
-.warnbox{margin-top:14px;background:var(--warn-bg);border:1px solid #d9b36c;border-radius:12px;padding:12px 16px;line-height:1.65}
-.check{list-style:none;padding:0;margin:0;font-size:clamp(15px,min(1.9vw,2.9dvh),19px);line-height:1.7}.check li{padding-left:1.7em;position:relative;margin-bottom:.5em}.check li::before{content:"☐";position:absolute;left:0;color:var(--blue);font-weight:800}
-table{border-collapse:collapse;width:100%;font-size:clamp(14px,min(1.8vw,2.7dvh),18px);line-height:1.6}th,td{border:1px solid var(--line);padding:10px 12px;text-align:left}th{background:var(--pale);color:var(--blue)}
-.nav{display:flex;align-items:center;gap:14px;justify-content:center;flex:none;flex-wrap:wrap;padding:8px 16px 10px}
-.nav button{min-width:48px;min-height:48px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
-.nav a.site-link{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--blue);font-size:16px;font-weight:700}
-.nav button:disabled{opacity:.35;cursor:default}.counter{font-size:15px;font-weight:700;color:var(--sub);min-width:64px;text-align:center}
-.dots{display:flex;gap:2px;justify-content:center;padding:2px 16px 0;flex-wrap:wrap;flex:none}.dots button{width:30px;height:26px;border:none;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
-.dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:#7d99bd}.dots button[aria-current="true"]::before{background:var(--blue);transform:scale(1.35)}
-.hint{text-align:center;font-size:13px;color:var(--sub);padding:0 16px 8px;margin:0;flex:none}
-.overview{display:none;max-width:1180px;margin:0 auto;padding:24px 20px}body.overview-on .overview{display:block}body.overview-on .stage,body.overview-on .dots{display:none}
-.ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.ov-grid button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 16px;font:inherit;cursor:pointer}
-.ov-grid .n{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--blue);margin-bottom:6px}.ov-grid .t{font-weight:700;line-height:1.5}
-@media(max-width:700px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}.slide{aspect-ratio:auto;min-height:60dvh}}
-@media print{body{height:auto;overflow:visible;background:#fff}.progress,.nav,.dots,.hint,.overview{display:none!important}.deck{height:auto}.stage{display:block;padding:0}.slide{display:flex!important;flex-direction:column;width:100%;aspect-ratio:auto;min-height:96dvh;box-shadow:none;border:0;border-radius:0;page-break-after:always;overflow:visible}}
-
-.slide.cover{background:radial-gradient(circle at 88% 8%,rgba(91,156,230,.45),transparent 22rem),radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.5px),linear-gradient(135deg,#081c38,var(--blue) 55%,#123a6e);background-size:auto,1.6rem 1.6rem,auto;color:#fff;border-color:var(--blue)}
-.slide.cover .brand{color:#fff}.slide.cover .brand-sub{color:#c9dcf2}.slide.cover .lead{color:#eef4fc}.slide.cover .note{color:#c9dcf2}.slide.cover a{color:#fff}
-.slide.cover .cover-rule{background:linear-gradient(90deg,#fff,var(--sky))}
-.nav button,.nav a.site-link{box-shadow:0 4px 14px rgba(11,36,71,.10)}
-.ov-grid button{border-radius:16px;box-shadow:0 6px 20px rgba(11,36,71,.08)}
-@media print{.slide.cover{background:#fff;color:var(--ink)}.slide.cover .brand{color:var(--blue)}.slide.cover .brand-sub,.slide.cover .note{color:var(--sub)}.slide.cover .lead{color:var(--sub)}.slide.cover a{color:var(--link)}}
+:root{--navy:#0b2447;--sky:#5b9ce6;--pale:#edf3fa;--ink:#17233a;--sub:#3f4d63;--line:#b9cadd;--link:#0a4d9e;--warn-bg:#fdf3e0;--ok:#14532d;--ok-bg:#e7f4ec}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;background:radial-gradient(circle at 90% 0%,rgba(91,156,230,.35),transparent 26rem),linear-gradient(160deg,#d7e5f4,#e3ecf7 55%,#eef3fa)}
+.reveal{font-family:inherit;color:var(--ink);font-size:30px}
+.reveal .slides section{text-align:left;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 48px rgba(11,36,71,.18);padding:36px 52px;box-sizing:border-box;height:660px}
+.reveal .slides section::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;border-radius:24px 24px 0 0;background:linear-gradient(90deg,var(--navy),var(--sky))}
+.reveal h1,.reveal h2,.reveal h3{font-family:inherit;color:var(--navy);text-transform:none;letter-spacing:0}
+.reveal h1{font-size:64px;line-height:1.3;margin:0 0 20px}
+.reveal h2{font-size:40px;line-height:1.35;margin:0 0 18px}
+.reveal h3{font-size:26px;line-height:1.45;margin:0 0 10px}
+.reveal p{line-height:1.7}
+.reveal a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.reveal a:focus-visible{outline:3px solid #9a5b00;outline-offset:3px}
+.kicker{font-size:19px;font-weight:700;letter-spacing:.14em;color:var(--navy);margin:0 0 12px}
+.lead{font-size:26px;line-height:1.75;color:var(--sub);margin:22px 0 0}
+.cards{display:grid;gap:18px;width:100%}
+.cards.cols-3{grid-template-columns:repeat(3,1fr)}
+.cards.cols-2{grid-template-columns:repeat(2,1fr)}
+.card{border:1px solid var(--line);border-radius:16px;padding:19px 22px;background:#fff;box-shadow:0 6px 20px rgba(11,36,71,.08)}
+.card p{margin:0;font-size:22px;line-height:1.7;color:var(--sub)}
+.num{font-size:40px;font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:6px}
+.reveal ul.big{font-size:30px;line-height:1.75;margin:0 0 0 1.2em}
+.reveal ul.big li{margin-bottom:.6em}
+.reveal ul.check{list-style:none;margin:0;padding:0;font-size:23px;line-height:1.65;color:var(--sub)}
+.reveal ul.check li{padding-left:1.6em;position:relative;margin-bottom:.55em}
+.reveal ul.check li::before{content:"☐";position:absolute;left:0;color:var(--navy);font-weight:800}
+.reveal ul.check.big{font-size:27px;color:var(--ink)}
+.note-box{margin-top:20px;border-radius:14px;padding:14px 20px;font-size:21px;line-height:1.65;background:var(--pale);border:1px solid var(--line)}
+.note-trainer{background:var(--ok-bg);border-color:#9fc7ae}
+.note-trainer strong{color:var(--ok)}
+.note-warn{background:var(--warn-bg);border-color:#d9b36c}
+.reveal table{border-collapse:collapse;width:100%;font-size:20px;line-height:1.45;margin:0}
+.reveal th,.reveal td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}
+.reveal thead th{background:var(--pale);color:var(--navy)}
+.reveal tbody th{background:var(--pale);color:var(--navy);white-space:nowrap}
+.reveal .slides section.cover{background:radial-gradient(circle at 88% 8%,rgba(91,156,230,.45),transparent 22rem),radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.5px),linear-gradient(135deg,#081c38,var(--navy) 55%,#123a6e);background-size:auto,1.6rem 1.6rem,auto;color:#fff;border-color:var(--navy);display:flex;align-items:center;justify-content:center}
+.cover-inner{max-width:920px;margin:0 auto;text-align:center}
+.cover .brand{font-size:40px;font-weight:800;letter-spacing:.34em;text-indent:.34em;color:#fff;margin:0 0 6px}
+.cover .brand-sub{font-size:18px;letter-spacing:.14em;color:#c9dcf2;margin:0}
+.cover-rule{width:72px;height:5px;border-radius:999px;background:linear-gradient(90deg,#fff,var(--sky));margin:26px auto}
+.cover h1{color:#fff}
+.cover .lead{color:#eef4fc;margin:0}
+.cover-note{font-size:19px;line-height:1.7;color:#c9dcf2;margin:26px 0 0}
+.cover-note a{color:#fff}
+.deck-nav{position:fixed;top:14px;left:14px;z-index:60;display:flex;gap:8px;flex-wrap:wrap}
+.deck-nav a{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;color:var(--navy);text-decoration:none;box-shadow:0 4px 14px rgba(11,36,71,.12)}
+.deck-nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.deck-nav a:focus-visible{outline:3px solid #9a5b00;outline-offset:3px}
+.reveal .slide-number{background:rgba(11,36,71,.85);font-size:15px}
+html.no-reveal body{overflow:auto}
+html.no-reveal .reveal .slides{position:static;width:auto;height:auto;transform:none!important}
+html.no-reveal .reveal .slides section{position:static;display:block!important;width:min(1180px,94vw);height:auto;margin:24px auto;opacity:1!important;visibility:visible!important;transform:none!important}
+@media print{.deck-nav{display:none}}
 </style>
 </head>
 <body>
-<div class="progress" id="progress" aria-hidden="true"></div>
-<div class="deck">
-<main class="stage">
-
-<section class="slide cover" data-title="表紙"><div class="cover-inner">
-<p class="brand">DIRI</p><p class="brand-sub">Domain Integrity Research Initiative</p><div class="cover-rule"></div>
+<nav class="deck-nav" aria-label="サイトナビゲーション">
+<a href="../">← DIRIサイトへ戻る</a>
+<a href="../guide/">解説ページ</a>
+<a href="../resources/">関連資料</a>
+<a href="https://diri-research.github.io/report/">注意情報</a>
+</nav>
+<div class="reveal">
+<div class="slides">
+<section class="cover">
+<div class="cover-inner">
+<p class="brand">DIRI</p>
+<p class="brand-sub">Domain Integrity Research Initiative</p>
+<div class="cover-rule"></div>
 <h1>失効ドメイン転用と<br>リンク管理</h1>
 <p class="lead">そのリンク、今も同じ場所を指していますか？<br>仕組み・見つけたときの対応・予防の設計を、要点と演習で学びます。</p>
-<p class="note">DIRI（Domain Integrity Research Initiative）は、失効ドメインの再取得・転用によるリンク先の変化を公開情報で調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。<br>詳しい解説と出典：<a href="../guide/">ウェブサイト解説ページ</a> ／ 2026年12月28日更新</p>
-</div></section>
-
-<section class="slide" data-title="学習目標">
-<p class="kicker">学習目標</p><h2>今日持ち帰る3つ</h2>
-<div class="grid">
-<div class="card"><div class="num">1</div><h3>仕組みを説明できる</h3><p>失効 → 再登録 → 古いリンクが誘導する、という流れ。</p></div>
-<div class="card"><div class="num">2</div><h3>見つけたら動ける</h3><p>止血・記録・窓口の使い分けを、順番どおりに実行できる。</p></div>
-<div class="card"><div class="num">3</div><h3>予防を設計できる</h3><p>ドメインを手放さない／親ドメイン配下に置く／古いリンクを切る。</p></div>
+<p class="cover-note">DIRI（Domain Integrity Research Initiative）は、失効ドメインの再取得・転用によるリンク先の変化を公開情報で調査する、個人のセキュリティ研究者による独立した調査プロジェクトです（企業・団体・行政機関とは関係ありません）。<br>詳しい解説と出典：<a href="https://diri-research.github.io/pr/guide/">ウェブサイト解説ページ</a> ／ 2026年12月28日更新</p>
 </div>
-<div class="trainer"><strong>講師メモ（目安15〜20分）：</strong>詳細な事例・出典は解説ページに移してあるので、研修では「自組織ならどうするか」に時間を使う。</div>
 </section>
-
-<section class="slide" data-title="仕組み">
-<p class="kicker">仕組み</p><h2>意図しない誘導は、3ステップで起きる</h2>
-<div class="flow">
-<div class="card"><div class="num">1</div><h3>失効・廃止</h3><p>更新忘れ、または意図的な廃止・手放し。</p></div><div class="arrow" aria-hidden="true">→</div>
-<div class="card"><div class="num">2</div><h3>第三者が再登録</h3><p>以前とは別の用途のサイトになる。</p></div><div class="arrow" aria-hidden="true">→</div>
-<div class="card"><div class="num">3</div><h3>古いリンクが誘導</h3><p>記事・リンク集・ブックマークから到達する。</p></div>
-</div>
-<p class="lead" style="margin-top:18px">リンクを張った側も、クリックした側も悪意はない。それでも誘導は起きる。</p>
-<div class="trainer"><strong>確認：</strong>自組織で過去に廃止したサイト・キャンペーン用ドメインを、1つ思い浮かべてみてください。</div>
+<section>
+<p class="kicker">学習目標</p>
+<h2>今日持ち帰る3つ</h2>
+<div class="cards cols-3"><div class="card"><div class="num">1</div><h3>仕組みを説明できる</h3><p>失効 → 再登録 → 古いリンクが誘導する、という流れ。</p></div><div class="card"><div class="num">2</div><h3>見つけたら動ける</h3><p>止血・記録・窓口の使い分けを、順番どおりに実行できる。</p></div><div class="card"><div class="num">3</div><h3>予防を設計できる</h3><p>ドメインを手放さない／親ドメイン配下に置く／古いリンクを切る。</p></div></div>
+<div class="note-box note-trainer"><strong>講師メモ（目安15〜20分）：</strong>詳細な事例・出典は解説ページに移してあるので、研修では「自組織ならどうするか」に時間を使う。</div>
 </section>
-
-<section class="slide" data-title="誘導先と危険な組み合わせ">
-<p class="kicker">何が起きるか</p><h2>誘導先はさまざま。危険度は組み合わせで決まる</h2>
-<div class="grid">
-<div class="card"><h3>成人向け／カジノ誘導</h3><p>公式情報のつもりで開いた先が別物だった、という型。</p></div>
-<div class="card"><h3>模倣サイト</h3><p>元の組織に似せた画面。自治体の公式注意喚起でも確認。</p></div>
-<div class="card"><h3>販売中・無関係用途</h3><p>「販売中」表示や、まったく別の事業・記事サイト。</p></div>
-<div class="card"><h3>メール宛先の変化</h3><p>旧アドレス宛メールが第三者に届く可能性。</p></div>
-</div>
-<div class="warnbox"><strong>特に危険：</strong>旧公式表示の複製 ＋ 個人情報・決済の入力や外部誘導 ＋ 信頼できるサイトからのリンク残存</div>
+<section>
+<p class="kicker">仕組み</p>
+<h2>意図しない誘導は、3ステップで起きる</h2>
+<div class="cards cols-3"><div class="card"><div class="num">1</div><h3>失効・廃止</h3><p>更新忘れ、または意図的な廃止・手放し。</p></div><div class="card"><div class="num">2</div><h3>第三者が再登録</h3><p>以前とは別の用途のサイトになる。</p></div><div class="card"><div class="num">3</div><h3>古いリンクが誘導</h3><p>記事・リンク集・ブックマークから到達する。</p></div></div>
+<p class="lead">リンクを張った側も、クリックした側も悪意はない。それでも誘導は起きる。</p>
+<div class="note-box note-trainer"><strong>確認：</strong>自組織で過去に廃止したサイト・キャンペーン用ドメインを、1つ思い浮かべてみてください。</div>
 </section>
-
-<section class="slide" data-title="大事な前提">
-<p class="kicker">大事な前提</p><h2>再登録そのものは、不正とは限らない</h2>
+<section>
+<p class="kicker">何が起きるか</p>
+<h2>誘導先はさまざま。危険度は組み合わせで決まる</h2>
+<div class="cards cols-2"><div class="card"><h3>成人向け／カジノ誘導</h3><p>公式情報のつもりで開いた先が別物だった、という型。</p></div><div class="card"><h3>模倣サイト</h3><p>元の組織に似せた画面。自治体の公式注意喚起でも確認。</p></div><div class="card"><h3>販売中・無関係用途</h3><p>「販売中」表示や、まったく別の事業・記事サイト。</p></div><div class="card"><h3>メール宛先の変化</h3><p>旧アドレス宛メールが第三者に届く可能性。</p></div></div>
+<div class="note-box note-warn"><strong>特に危険：</strong>旧公式表示の複製 ＋ 個人情報・決済の入力や外部誘導 ＋ 信頼できるサイトからのリンク残存</div>
+</section>
+<section>
+<p class="kicker">大事な前提</p>
+<h2>再登録そのものは、不正とは限らない</h2>
 <ul class="big">
 <li>失効ドメインの再登録と新しい用途での利用は、正当な行為であり得る</li>
-<li>問題は、運営者ではなく<strong>「意図しない誘導」</strong></li>
-<li>だから対策は、非難ではなく<strong>古いリンクを残さないこと</strong></li>
+<li>問題は、運営者ではなく「意図しない誘導」</li>
+<li>だから対策は、非難ではなく古いリンクを残さないこと</li>
 </ul>
-<div class="trainer"><strong>研修ポイント：</strong>対外連絡でも、確認できた事実だけを中立に伝える。「乗っ取り」と決めつけない。</div>
+<div class="note-box note-trainer"><strong>研修ポイント：</strong>対外連絡でも、確認できた事実だけを中立に伝える。「乗っ取り」と決めつけない。</div>
 </section>
-
-<section class="slide" data-title="トラブルの4分類">
-<p class="kicker">トラブル</p><h2>影響は、サイトだけにとどまらない</h2>
-<div class="grid">
-<div class="card"><h3>閲覧者の被害</h3><p>フィッシング、偽通販、マルウェア、アダルト・ギャンブル誘導。急ぐ人が誤認するおそれがある。</p></div>
-<div class="card"><h3>信用・対応負担</h3><p>名称・ロゴ複製、苦情集中、検索結果の汚染、削除依頼のコスト。</p></div>
-<div class="card"><h3>メール・アカウント</h3><p>同じアドレス再作成で、なりすまし・受信・パスワード再設定悪用の恐れ。</p></div>
-<div class="card"><h3>直せない経路</h3><p>印刷物・QR・配布済みPDF・旧アプリ内リンク。DNS残存の点検も必要。</p></div>
-</div>
-<p class="note">出典：JPRS「ドメイン名重要ニュース（2025年）」ほか。詳細は<a href="../guide/#trouble">解説ページ</a>。</p>
+<section>
+<p class="kicker">トラブル</p>
+<h2>影響は、サイトだけにとどまらない</h2>
+<div class="cards cols-2"><div class="card"><h3>閲覧者の被害</h3><p>フィッシング、偽通販、マルウェア、アダルト・ギャンブル誘導。急ぐ人が誤認するおそれがある。</p></div><div class="card"><h3>信用・対応負担</h3><p>名称・ロゴ複製、苦情集中、検索結果の汚染、削除依頼のコスト。</p></div><div class="card"><h3>メール・アカウント</h3><p>同じアドレス再作成で、なりすまし・受信・パスワード再設定悪用の恐れ。</p></div><div class="card"><h3>直せない経路</h3><p>印刷物・QR・配布済みPDF・旧アプリ内リンク。DNS残存の点検も必要。</p></div></div>
+<div class="note-box note-plain">出典：JPRS「ドメイン名重要ニュース（2025年）」ほか。詳細は解説ページ。</div>
 </section>
-
-<section class="slide" data-title="見つけたら — 止血・記録・使い分け">
-<p class="kicker">対応</p><h2>見つけたら、まず「止血・記録・使い分け」</h2>
-<div class="grid">
-<div class="card"><div class="num">1</div><h3>止血</h3><p>公式サイト・SNSで注意喚起。自組織のリンク解除、リンク元へ削除依頼。旧メール宛送信を止める。</p></div>
-<div class="card"><div class="num">2</div><h3>記録</h3><p>URL、画面、確認日時、遷移先、問い合わせ内容。入力や購入はしない。</p></div>
-<div class="card"><div class="num">3</div><h3>使い分け</h3><p>被害・犯罪のおそれ、停止依頼、法的手段を目的別に組み合わせる。</p></div>
-</div>
-<div class="trainer"><strong>注意：</strong>登録者への連絡は、証拠保全と専門家相談の後の方が安全な場合がある。</div>
+<section>
+<p class="kicker">対応</p>
+<h2>見つけたら、まず「止血・記録・使い分け」</h2>
+<div class="cards cols-3"><div class="card"><div class="num">1</div><h3>止血</h3><p>公式サイト・SNSで注意喚起。自組織のリンク解除、リンク元へ削除依頼。旧メール宛送信を止める。</p></div><div class="card"><div class="num">2</div><h3>記録</h3><p>URL、画面、確認日時、遷移先、問い合わせ内容。入力や購入はしない。</p></div><div class="card"><div class="num">3</div><h3>使い分け</h3><p>被害・犯罪のおそれ、停止依頼、法的手段を目的別に組み合わせる。</p></div></div>
+<div class="note-box note-warn"><strong>注意：</strong>登録者への連絡は、証拠保全と専門家相談の後の方が安全な場合がある。</div>
 </section>
-
-<section class="slide" data-title="窓口の使い分け">
-<p class="kicker">対応</p><h2>窓口ごとに、できることが違う</h2>
-<table>
-<tr><th scope="col">目的</th><th scope="col">窓口の例</th><th scope="col">できること</th></tr>
-<tr><td>送金・カード被害</td><td>振込先の金融機関／カード会社、警察 #9110（緊急110）</td><td>口座・カードの利用停止相談、被害相談</td></tr>
-<tr><td>消費生活トラブル</td><td>消費者ホットライン188</td><td>近くの消費生活センター等へ案内</td></tr>
-<tr><td>技術相談</td><td>IPA安心相談窓口</td><td>助言</td></tr>
-<tr><td>フィッシング報告</td><td>フィッシング対策協議会</td><td>情報共有（関係機関・被害組織へ提供される場合がある）</td></tr>
-<tr><td>停止・削除等の連絡調整</td><td>JPCERT/CC、ホスティング・レジストラのabuse窓口</td><td>管理者への連絡依頼（保証なし）</td></tr>
-<tr><td>取り戻す</td><td>JP-DRP／UDRP</td><td>移転・取消</td></tr>
-<tr><td>止める・賠償</td><td>裁判</td><td>差止め・損害賠償</td></tr>
-</table>
-<p class="note">連絡先の詳細は<a href="../guide/#response">解説ページ「見つけたら」</a>。</p>
+<section>
+<p class="kicker">対応</p>
+<h2>窓口ごとに、できることが違う</h2>
+<table><thead><tr>
+<th>目的</th>
+<th>窓口の例</th>
+<th>できること</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row">送金・カード被害</th>
+<td>振込先の金融機関／カード会社、警察 #9110（緊急110）</td>
+<td>口座・カードの利用停止相談、被害相談</td>
+</tr>
+<tr>
+<th scope="row">消費生活トラブル</th>
+<td>消費者ホットライン188</td>
+<td>近くの消費生活センター等へ案内</td>
+</tr>
+<tr>
+<th scope="row">技術相談</th>
+<td>IPA安心相談窓口</td>
+<td>助言</td>
+</tr>
+<tr>
+<th scope="row">フィッシング報告</th>
+<td>フィッシング対策協議会</td>
+<td>情報共有（関係機関・被害組織へ提供される場合がある）</td>
+</tr>
+<tr>
+<th scope="row">停止・削除等の連絡調整</th>
+<td>JPCERT/CC、ホスティング・レジストラのabuse窓口</td>
+<td>管理者への連絡依頼（保証なし）</td>
+</tr>
+<tr>
+<th scope="row">取り戻す</th>
+<td>JP-DRP／UDRP</td>
+<td>移転・取消</td>
+</tr>
+<tr>
+<th scope="row">止める・賠償</th>
+<td>裁判</td>
+<td>差止め・損害賠償</td>
+</tr>
+</tbody></table>
+<div class="note-box note-plain">連絡先の詳細は解説ページ「見つけたら」。</div>
 </section>
-
-<section class="slide" data-title="取り戻す手段と限界">
-<p class="kicker">法的手段</p><h2>取り戻す手段には、要件と限界がある</h2>
-<div class="grid">
-<div class="card"><h3>JP-DRP（.jp）</h3><p>申立人が権利・正当な利益を有する商標等との同一・混同類似、登録者の権利・正当な利益の不存在、不正の目的——3要件すべてが必要。救済は移転・取消のみ。</p></div>
-<div class="card"><h3>UDRP（UDRPを採用するドメイン）</h3><p>申立人が権利を有する商標等と同一または混同類似、登録者の権利・正当な利益の不存在、悪意の登録かつ使用——3要件すべてが必要。救済は移転・取消のみ。</p></div>
-<div class="card"><h3>裁判</h3><p>不正競争防止法・商標法・著作権など。侵害が成立する態様であれば差止め・損害賠償も可能だが、相手特定・時間・費用が課題。</p></div>
-</div>
-<div class="warnbox">商標登録がなくても、表示に関する権利・正当な利益や周知性等を示せれば手段が使える場合がある。逆に<strong>名称が同じだけでは足りず</strong>、旧表示の複製・誤認・誘導・リンク残存など、事実の積み上げが重要。個別判断は弁護士・弁理士へ。</div>
+<section>
+<p class="kicker">法的手段</p>
+<h2>取り戻す手段には、要件と限界がある</h2>
+<div class="cards cols-3"><div class="card"><h3>JP-DRP（.jp）</h3><p>申立人が権利・正当な利益を有する商標等との同一・混同類似、登録者の権利・正当な利益の不存在、不正の目的——3要件すべてが必要。救済は移転・取消のみ。</p></div><div class="card"><h3>UDRP（UDRPを採用するドメイン）</h3><p>申立人が権利を有する商標等と同一または混同類似、登録者の権利・正当な利益の不存在、悪意の登録かつ使用——3要件すべてが必要。救済は移転・取消のみ。</p></div><div class="card"><h3>裁判</h3><p>不正競争防止法・商標法・著作権など。侵害が成立する態様であれば差止め・損害賠償も可能だが、相手特定・時間・費用が課題。</p></div></div>
+<div class="note-box note-plain">商標登録がなくても、表示に関する権利・正当な利益や周知性等を示せれば手段が使える場合がある。逆に名称が同じだけでは足りず、旧表示の複製・誤認・誘導・リンク残存など、事実の積み上げが重要。個別判断は弁護士・弁理士へ。</div>
 </section>
-
-<section class="slide" data-title="先行事例から学ぶ設計">
-<p class="kicker">先行事例</p><h2>前例がある。ゼロから設計しなくてよい</h2>
-<div class="grid">
-<div class="card"><div class="num">DS-900</div><h3>国</h3><p>集約化、廃止時は案内。旧ドメイン保持は区分により1年以上／一定期間。DNS整理。</p></div>
-<div class="card"><div class="num">3年（報道）</div><h3>名古屋市</h3><p>2027年4月以降閉鎖分から、閉鎖後3年管理を義務付けたと報道。自治体はlg.jpを含むドメインを原則利用する例も。</p></div>
-<div class="card"><div class="num">15.1%</div><h3>映画公式サイト</h3><p>邦画332本中50本で再登録の可能性。親ドメイン配下で制作するワーナーは0件（29本中）。</p></div>
-<div class="card"><div class="num">5年</div><h3>音楽ナタリー</h3><p>公開から5年以上経過した記事はリンクオフ。名称だけ残して記録性を保つ。</p></div>
-</div>
-<p class="note">数値・出典の詳細は<a href="../guide/#precedents">解説ページ「先行事例」</a>。保持期間の目安は前提が異なる点に注意。</p>
+<section>
+<p class="kicker">先行事例</p>
+<h2>前例がある。ゼロから設計しなくてよい</h2>
+<div class="cards cols-2"><div class="card"><div class="num">DS-900</div><h3>国</h3><p>集約化、廃止時は案内。旧ドメイン保持は区分により1年以上／一定期間。DNS整理。</p></div><div class="card"><div class="num">3年（報道）</div><h3>名古屋市</h3><p>2027年4月以降閉鎖分から、閉鎖後3年管理を義務付けたと報道。自治体はlg.jpを含むドメインを原則利用する例も。</p></div><div class="card"><div class="num">15.1%</div><h3>映画公式サイト</h3><p>邦画332本中50本で再登録の可能性。親ドメイン配下で制作するワーナーは0件（29本中）。</p></div><div class="card"><div class="num">5年</div><h3>音楽ナタリー</h3><p>公開から5年以上経過した記事はリンクオフ。名称だけ残して記録性を保つ。</p></div></div>
+<div class="note-box note-plain">数値・出典の詳細は解説ページ「先行事例」。保持期間の目安は前提が異なる点に注意。</div>
 </section>
+<section>
+<p class="kicker">予防</p>
+<h2>立場別チェックリスト</h2>
+<div class="cards cols-3"><div class="card"><h3>ドメインを持つ側</h3><ul class="check"><li>使ったドメインはすぐ手放さない</li><li>作品・キャンペーンは親ドメイン配下に</li><li>廃止時は周知・削除依頼・注意喚起ページ</li><li>旧メール宛先の変更と周知</li></ul></div><div class="card"><h3>リンクを張る側</h3><ul class="check"><li>古い外部リンクを定期点検</li><li>一定期間でリンクオフ（名称は残す）</li><li>URLのテキスト表記にも注意</li><li>注意喚起が出たら速やかに解除</li></ul></div><div class="card"><h3>閲覧者</h3><ul class="check"><li>古いブックマーク＝今も公式、とは限らない</li><li>入力前に現在の公式ドメインを確認</li><li>模倣画面に注意</li><li>旧アドレスへ個人情報を送らない</li></ul></div></div>
 
-<section class="slide" data-title="立場別チェックリスト">
-<p class="kicker">予防</p><h2>立場別チェックリスト</h2>
-<div class="grid">
-<div class="card"><h3>ドメインを持つ側</h3><ul class="check">
-<li>使ったドメインはすぐ手放さない</li><li>作品・キャンペーンは親ドメイン配下に</li><li>廃止時は周知・削除依頼・注意喚起ページ</li><li>旧メール宛先の変更と周知</li></ul></div>
-<div class="card"><h3>リンクを張る側</h3><ul class="check">
-<li>古い外部リンクを定期点検</li><li>一定期間でリンクオフ（名称は残す）</li><li>URLのテキスト表記にも注意</li><li>注意喚起が出たら速やかに解除</li></ul></div>
-<div class="card"><h3>閲覧者</h3><ul class="check">
-<li>古いブックマーク＝今も公式、とは限らない</li><li>入力前に現在の公式ドメインを確認</li><li>模倣画面に注意</li><li>旧アドレスへ個人情報を送らない</li></ul></div>
-</div>
 </section>
-
-<section class="slide" data-title="演習 — 自組織点検">
-<p class="kicker">演習（5分）</p><h2>自組織を点検してみよう</h2>
-<ul class="check">
+<section>
+<p class="kicker">演習（5分）</p>
+<h2>自組織を点検してみよう</h2>
+<ul class="check big">
 <li>過去に廃止・終了したサイト／キャンペーンのドメインを挙げられるか</li>
 <li>そのドメインは今も自組織が保持しているか。保持期間のルールはあるか</li>
 <li>自サイトに、5年以上前の外部リンクが残っていないか</li>
 <li>旧ドメインのメールアドレスが、連絡先やアカウント登録に残っていないか</li>
 <li>見つけたとき、誰が「止血・記録・使い分け」を担当するか決まっているか</li>
 </ul>
-<div class="trainer"><strong>持ち帰り：</strong>1つでも「分からない」があれば、それが次回の点検項目。詳細手順と出典は<a href="../guide/">解説ページ</a>、事例は<a href="https://diri-research.github.io/report/">注意情報ページ</a>へ。</div>
+<div class="note-box note-trainer"><strong>持ち帰り：</strong>1つでも「分からない」があれば、それが次回の点検項目。詳細手順と出典は解説ページ、事例は注意情報ページへ。</div>
 </section>
-
-</main>
-
-<section class="overview" id="overview" aria-label="スライド一覧"><h2>スライド一覧</h2><div class="ov-grid" id="ovGrid"></div></section>
-<div class="dots" id="dots" role="tablist" aria-label="スライド選択"></div>
-<nav class="nav" aria-label="スライド操作">
-<a class="site-link" href="../">← DIRIサイトへ戻る</a>
-<a class="site-link" href="../guide/">解説ページ</a>
-<a class="site-link" href="../../report/">注意情報</a>
-<button id="prev" type="button">← 前へ</button>
-<span class="counter" id="counter">1 / 12</span>
-<button id="next" type="button">次へ →</button>
-<button id="toggleOv" type="button" aria-pressed="false">一覧</button>
-</nav>
-<p class="hint">キーボードの ← → / スペース、スワイプでも進めます。印刷すると全スライドが1枚ずつ出力されます。</p>
 </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.js"></script>
 <script>
-(function(){
-var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
-var dotsBox=document.getElementById('dots'),ovGrid=document.getElementById('ovGrid'),counter=document.getElementById('counter'),progress=document.getElementById('progress');
-var prev=document.getElementById('prev'),next=document.getElementById('next'),toggleOv=document.getElementById('toggleOv'),cur=0;
-slides.forEach(function(s,i){
-var d=document.createElement('button');d.type='button';d.setAttribute('aria-label',(i+1)+'枚目: '+s.getAttribute('data-title'));d.addEventListener('click',function(){go(i);});dotsBox.appendChild(d);
-var o=document.createElement('button');o.type='button';var n=document.createElement('span');n.className='n';n.textContent='SLIDE '+(i+1);var t=document.createElement('span');t.className='t';t.textContent=s.getAttribute('data-title');o.appendChild(n);o.appendChild(t);o.addEventListener('click',function(){setOverview(false);go(i);});ovGrid.appendChild(o);
-});
-var dots=Array.prototype.slice.call(dotsBox.children);
-function go(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach(function(s,j){s.classList.toggle('active',j===cur);});dots.forEach(function(d,j){d.setAttribute('aria-current',j===cur?'true':'false');});counter.textContent=(cur+1)+' / '+slides.length;progress.style.width=((cur+1)/slides.length*100)+'%';prev.disabled=cur===0;next.disabled=cur===slides.length-1;if(history.replaceState)history.replaceState(null,'','#'+(cur+1));slides[cur].scrollTop=0;window.scrollTo(0,0);}
-function setOverview(on){document.body.classList.toggle('overview-on',on);toggleOv.setAttribute('aria-pressed',on?'true':'false');toggleOv.textContent=on?'戻る':'一覧';}
-prev.addEventListener('click',function(){go(cur-1);});next.addEventListener('click',function(){go(cur+1);});
-toggleOv.addEventListener('click',function(){setOverview(!document.body.classList.contains('overview-on'));});
-document.addEventListener('keydown',function(e){if(document.body.classList.contains('overview-on')){if(e.key==='Escape')setOverview(false);return;}
-if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1);}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1);}else if(e.key==='Home'){go(0);}else if(e.key==='End'){go(slides.length-1);}});
-var tx=null,ty=null;
-document.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY;},{passive:true});
-document.addEventListener('touchend',function(e){if(tx===null||document.body.classList.contains('overview-on'))return;var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){go(cur+(dx<0?1:-1));}tx=ty=null;},{passive:true});
-var start=parseInt((location.hash||'').replace('#',''),10);go(isNaN(start)?0:start-1);
-})();
+if (typeof Reveal === "undefined") {
+  document.documentElement.classList.add("no-reveal");
+} else {
+  Reveal.initialize({
+    width: 1280,
+    height: 720,
+    margin: 0.04,
+    minScale: 0.2,
+    maxScale: 2,
+    hash: true,
+    controls: true,
+    progress: true,
+    slideNumber: "c/t",
+    transition: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "none" : "slide",
+    pdfSeparateFragments: false
+  });
+}
 </script>
 </body>
 </html>
