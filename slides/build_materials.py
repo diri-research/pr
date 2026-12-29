@@ -243,6 +243,7 @@ def build_pptx():
         run.font.color.rgb = rgb(color)
         run.font.name = FONT
         rpr = run._r.get_or_add_rPr()
+        rpr.set("lang", "ja-JP")
         for tag in ("a:latin", "a:ea", "a:cs"):
             el = rpr.find(qn(tag))
             if el is None:
@@ -266,10 +267,14 @@ def build_pptx():
         else:
             shape.line.fill.background()
         shape.shadow.inherit = False
-        # LibreOffice renders a preset shadow unless effectLst is explicitly empty
+        # Remove the theme style (effectRef) that LibreOffice renders as a shadow,
+        # and state an explicitly empty effect list.
+        style = shape._element.find(qn("p:style"))
+        if style is not None:
+            shape._element.remove(style)
         sp_pr = shape._element.spPr
-        effect_lst = sp_pr.makeelement(qn("a:effectLst"), {})
-        sp_pr.append(effect_lst)
+        if sp_pr.find(qn("a:effectLst")) is None:
+            sp_pr.append(sp_pr.makeelement(qn("a:effectLst"), {}))
         return shape
 
     def text(slide, x, y, w, h, runs, size=20, bold=False, color=INK,
