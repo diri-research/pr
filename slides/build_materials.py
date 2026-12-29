@@ -66,7 +66,6 @@ def slide_html(slide):
 <div class="cover-inner">
 <p class="brand">DIRI</p>
 <p class="brand-sub">Domain Integrity Research Initiative</p>
-<div class="cover-rule"></div>
 <h1>失効ドメイン転用と<br>リンク管理</h1>
 <p class="lead">{lead}</p>
 <p class="cover-note">{note}</p>
@@ -126,49 +125,47 @@ def build_html():
 <link rel="stylesheet" href="{CDN}/theme/white.css">
 <style>
 :root{{--navy:#0b2447;--sky:#5b9ce6;--pale:#edf3fa;--ink:#17233a;--sub:#3f4d63;--line:#b9cadd;--link:#0a4d9e;--warn-bg:#fdf3e0;--ok:#14532d;--ok-bg:#e7f4ec}}
-body{{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;background:radial-gradient(circle at 90% 0%,rgba(91,156,230,.35),transparent 26rem),linear-gradient(160deg,#d7e5f4,#e3ecf7 55%,#eef3fa)}}
+body{{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;background:#eef2f7}}
 .reveal{{font-family:inherit;color:var(--ink);font-size:30px}}
-.reveal .slides section{{text-align:left;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 48px rgba(11,36,71,.18);padding:36px 52px;box-sizing:border-box;height:660px}}
-.reveal .slides section::before{{content:"";position:absolute;inset:0 0 auto 0;height:6px;border-radius:24px 24px 0 0;background:linear-gradient(90deg,var(--navy),var(--sky))}}
+.reveal .slides section{{text-align:left;background:#fff;padding:44px 64px;box-sizing:border-box;height:660px}}
 .reveal h1,.reveal h2,.reveal h3{{font-family:inherit;color:var(--navy);text-transform:none;letter-spacing:0}}
 .reveal h1{{font-size:64px;line-height:1.3;margin:0 0 20px}}
-.reveal h2{{font-size:40px;line-height:1.35;margin:0 0 18px}}
+.reveal h2{{font-size:38px;line-height:1.35;margin:0 0 26px;padding-bottom:16px;border-bottom:2px solid var(--navy)}}
 .reveal h3{{font-size:26px;line-height:1.45;margin:0 0 10px}}
 .reveal p{{line-height:1.7}}
 .reveal a{{color:var(--link);text-decoration:underline;text-underline-offset:3px}}
 .reveal a:focus-visible{{outline:3px solid #9a5b00;outline-offset:3px}}
-.kicker{{font-size:19px;font-weight:700;letter-spacing:.14em;color:var(--navy);margin:0 0 12px}}
+.kicker{{font-size:17px;font-weight:700;letter-spacing:.14em;color:var(--sub);margin:0 0 10px}}
 .lead{{font-size:26px;line-height:1.75;color:var(--sub);margin:22px 0 0}}
-.cards{{display:grid;gap:18px;width:100%}}
+.cards{{display:grid;gap:28px 40px;width:100%}}
 .cards.cols-3{{grid-template-columns:repeat(3,1fr)}}
 .cards.cols-2{{grid-template-columns:repeat(2,1fr)}}
-.card{{border:1px solid var(--line);border-radius:16px;padding:19px 22px;background:#fff;box-shadow:0 6px 20px rgba(11,36,71,.08)}}
+.card{{border-top:2px solid var(--navy);padding:16px 2px 0}}
 .card p{{margin:0;font-size:22px;line-height:1.7;color:var(--sub)}}
-.num{{font-size:40px;font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:6px}}
+.num{{font-size:30px;font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:8px}}
 .reveal ul.big{{font-size:30px;line-height:1.75;margin:0 0 0 1.2em}}
 .reveal ul.big li{{margin-bottom:.6em}}
 .reveal ul.check{{list-style:none;margin:0;padding:0;font-size:23px;line-height:1.65;color:var(--sub)}}
 .reveal ul.check li{{padding-left:1.6em;position:relative;margin-bottom:.55em}}
 .reveal ul.check li::before{{content:"☐";position:absolute;left:0;color:var(--navy);font-weight:800}}
 .reveal ul.check.big{{font-size:27px;color:var(--ink)}}
-.note-box{{margin-top:20px;border-radius:14px;padding:14px 20px;font-size:21px;line-height:1.65;background:var(--pale);border:1px solid var(--line)}}
-.note-trainer{{background:var(--ok-bg);border-color:#9fc7ae}}
+.note-box{{margin-top:24px;padding:2px 0 2px 18px;font-size:21px;line-height:1.65;border-left:3px solid var(--line);color:var(--sub)}}
+.note-trainer{{border-left-color:#5b9a72}}
 .note-trainer strong{{color:var(--ok)}}
-.note-warn{{background:var(--warn-bg);border-color:#d9b36c}}
+.note-warn{{border-left-color:#c79a3b}}
 .reveal table{{border-collapse:collapse;width:100%;font-size:20px;line-height:1.45;margin:0}}
-.reveal th,.reveal td{{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}}
-.reveal thead th{{background:var(--pale);color:var(--navy)}}
-.reveal tbody th{{background:var(--pale);color:var(--navy);white-space:nowrap}}
-.reveal .slides section.cover{{background:radial-gradient(circle at 88% 8%,rgba(91,156,230,.45),transparent 22rem),radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.5px),linear-gradient(135deg,#081c38,var(--navy) 55%,#123a6e);background-size:auto,1.6rem 1.6rem,auto;color:#fff;border-color:var(--navy);display:flex;align-items:center;justify-content:center}}
-.cover-inner{{max-width:920px;margin:0 auto;text-align:center}}
-.cover .brand{{font-size:40px;font-weight:800;letter-spacing:.34em;text-indent:.34em;color:#fff;margin:0 0 6px}}
+.reveal th,.reveal td{{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}}
+.reveal thead th{{color:var(--navy);border-bottom:2px solid var(--navy)}}
+.reveal tbody th{{color:var(--navy);white-space:nowrap;padding-right:20px}}
+.reveal .slides section.cover{{background:var(--navy);color:#fff;display:flex;align-items:center}}
+.cover-inner{{max-width:980px}}
+.cover .brand{{font-size:30px;font-weight:800;letter-spacing:.3em;color:#fff;margin:0 0 4px}}
 .cover .brand-sub{{font-size:18px;letter-spacing:.14em;color:#c9dcf2;margin:0}}
-.cover-rule{{width:72px;height:5px;border-radius:999px;background:linear-gradient(90deg,#fff,var(--sky));margin:26px auto}}
-.cover h1{{color:#fff}}
+.cover h1{{color:#fff;margin:44px 0 22px}}
 .cover .lead{{color:#eef4fc;margin:0}}
 .cover-note{{font-size:19px;line-height:1.7;color:#c9dcf2;margin:26px 0 0}}
 .cover-note a{{color:#fff}}
-.reveal .slide-number{{background:rgba(11,36,71,.85);font-size:15px}}
+.reveal .slide-number{{background:transparent;color:var(--sub);font-size:15px}}
 html.no-reveal body{{overflow:auto}}
 html.no-reveal .reveal .slides{{position:static;width:auto;height:auto;transform:none!important}}
 html.no-reveal .reveal .slides section{{position:static;display:block!important;width:min(1180px,94vw);height:auto;margin:24px auto;opacity:1!important;visibility:visible!important;transform:none!important}}
@@ -302,25 +299,23 @@ def build_pptx():
         if long_note:
             y, h = 5.82, 1.18
         kind = slide_data.get("note_kind", "plain")
-        fill, line = {"trainer": (OK_BG, OK_LINE), "warn": (WARN_BG, WARN_LINE)}.get(
-            kind, (PALE, LINE))
-        rect(slide, 0.7, y, W - 1.4, h, fill, line, round_=True, radius=0.12)
+        bar = {"trainer": "5B9A72", "warn": "C79A3B"}.get(kind, LINE)
+        rect(slide, 0.7, y + 0.06, 0.045, h - 0.12, bar)
         runs = []
         if slide_data.get("note_label"):
             runs.append((slide_data["note_label"],
                          {"bold": True, "color": OK if kind == "trainer" else INK}))
         runs.append((slide_data["note"], {}))
-        text(slide, 1.0, y + 0.12, W - 2.0, h - 0.2, [runs], size=15 if long_note else 16.5,
+        text(slide, 1.05, y + 0.12, W - 2.05, h - 0.2, [runs], size=15 if long_note else 16.5, color=SUB,
              line_spacing=1.4, anchor=MSO_ANCHOR.MIDDLE)
 
     def header(slide, slide_data, index, total):
-        rect(slide, 0, 0, W, 0.09, NAVY)
-        rect(slide, W * 0.55, 0, W * 0.45, 0.09, SKY)
         if slide_data.get("kicker"):
             text(slide, 0.7, 0.38, 10, 0.45, slide_data["kicker"],
                  size=15, bold=True, color=NAVY)
         text(slide, 0.7, 0.82, W - 1.4, 1.15, slide_data["title"],
              size=33, bold=True, color=NAVY, line_spacing=1.25)
+        rect(slide, 0.7, 1.78, W - 1.4, 0.03, NAVY)
         text(slide, 0.7, H - 0.48, 6, 0.35, "DIRI — Domain Integrity Research Initiative",
              size=11, color=SUB)
         text(slide, W - 2.2, H - 0.48, 1.5, 0.35, f"{index} / {total}",
@@ -336,24 +331,24 @@ def build_pptx():
         for i, card in enumerate(items):
             x = 0.7 + (i % cols) * (cw + gap)
             y = top + (i // cols) * (ch + gap)
-            rect(slide, x, y, cw, ch, WHITE, LINE, round_=True, radius=0.07)
-            ty = y + 0.2
+            rect(slide, x, y, cw, 0.03, NAVY)
+            ty = y + 0.22
             dense = len(items) == 4
             if card.get("num"):
                 num_size = (22 if dense else 30) if len(card["num"]) <= 3 else (20 if dense else 24)
-                text(slide, x + 0.3, ty, cw - 0.6, 0.5, card["num"],
+                text(slide, x, ty, cw, 0.5, card["num"],
                      size=num_size, bold=True, color=NAVY)
                 ty += 0.46 if dense else 0.68
-            text(slide, x + 0.3, ty, cw - 0.6, 0.55, card["title"],
+            text(slide, x, ty, cw, 0.55, card["title"],
                  size=18 if dense else 20, bold=True, color=NAVY, line_spacing=1.3)
             ty += (0.5 if dense else 0.58) if len(card["title"]) <= 16 else 0.95
             if card.get("items"):
                 paras = [[("☐ ", {"color": NAVY, "bold": True}), (item, {})]
                          for item in card["items"]]
-                text(slide, x + 0.3, ty, cw - 0.55, y + ch - ty - 0.15, paras,
+                text(slide, x, ty, cw - 0.05, y + ch - ty - 0.15, paras,
                      size=16.5, color=SUB, line_spacing=1.4, space_after=8)
             else:
-                text(slide, x + 0.3, ty, cw - 0.6, y + ch - ty - 0.15,
+                text(slide, x, ty, cw, y + ch - ty - 0.15,
                      card["text"], size=15.5 if len(items) == 4 else 17, color=SUB, line_spacing=1.45)
 
     total = len(DATA["slides"])
@@ -362,20 +357,17 @@ def build_pptx():
         kind = slide_data["type"]
         if kind == "cover":
             rect(slide, 0, 0, W, H, NAVY)
-            rect(slide, 0, 0, W, 0.09, SKY)
-            text(slide, 1.5, 0.85, W - 3, 0.7, "D I R I", size=30, bold=True,
-                 color=WHITE, align=PP_ALIGN.CENTER)
-            text(slide, 1.5, 1.55, W - 3, 0.45, "Domain Integrity Research Initiative",
-                 size=15, color="C9DCF2", align=PP_ALIGN.CENTER)
-            rect(slide, W / 2 - 0.55, 2.2, 1.1, 0.07, SKY, round_=True, radius=0.5)
-            text(slide, 1.2, 2.5, W - 2.4, 1.9, "失効ドメイン転用と\nリンク管理",
-                 size=46, bold=True, color=WHITE, align=PP_ALIGN.CENTER,
-                 line_spacing=1.3)
-            text(slide, 1.7, 4.55, W - 3.4, 1.1, slide_data["lead"],
-                 size=20, color="EEF4FC", align=PP_ALIGN.CENTER, line_spacing=1.6)
+            text(slide, 0.9, 0.8, W - 1.8, 0.6, "D I R I", size=26, bold=True,
+                 color=WHITE)
+            text(slide, 0.9, 1.42, W - 1.8, 0.45, "Domain Integrity Research Initiative",
+                 size=14, color="C9DCF2")
+            text(slide, 0.9, 2.35, W - 1.8, 1.9, "失効ドメイン転用と\nリンク管理",
+                 size=46, bold=True, color=WHITE, line_spacing=1.3)
+            text(slide, 0.9, 4.5, W - 2.6, 1.1, slide_data["lead"],
+                 size=20, color="EEF4FC", line_spacing=1.6)
             note = slide_data["note"] + f"\n{DATA['guide_url']}"
-            text(slide, 1.7, 5.72, W - 3.4, 1.5, note,
-                 size=12.5, color="C9DCF2", align=PP_ALIGN.CENTER, line_spacing=1.55)
+            text(slide, 0.9, 5.85, W - 2.6, 1.4, note,
+                 size=12.5, color="C9DCF2", line_spacing=1.55)
             continue
 
         rect(slide, 0, 0, W, H, WHITE)
@@ -419,7 +411,7 @@ def build_pptx():
                     cell.margin_bottom = Inches(0.05)
                     cell.vertical_anchor = MSO_ANCHOR.MIDDLE
                     cell.fill.solid()
-                    cell.fill.fore_color.rgb = rgb(PALE if r == 0 or c == 0 else WHITE)
+                    cell.fill.fore_color.rgb = rgb(WHITE)
                     tf = cell.text_frame
                     tf.word_wrap = True
                     p = tf.paragraphs[0]
