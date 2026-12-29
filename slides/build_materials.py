@@ -127,10 +127,11 @@ def build_html():
 :root{{--navy:#0b2447;--sky:#5b9ce6;--pale:#edf3fa;--ink:#17233a;--sub:#3f4d63;--line:#b9cadd;--link:#0a4d9e;--warn-bg:#fdf3e0;--ok:#14532d;--ok-bg:#e7f4ec}}
 body{{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;background:#eef2f7}}
 .reveal{{font-family:inherit;color:var(--ink);font-size:30px}}
+.reveal *,.reveal .slides section{{box-shadow:none!important;text-shadow:none!important}}
 .reveal .slides section{{text-align:left;background:#fff;padding:44px 64px;box-sizing:border-box;height:660px}}
 .reveal h1,.reveal h2,.reveal h3{{font-family:inherit;color:var(--navy);text-transform:none;letter-spacing:0}}
 .reveal h1{{font-size:58px;line-height:1.3;margin:0 0 20px}}
-.reveal h2{{font-size:34px;line-height:1.35;margin:0 0 26px;padding-bottom:16px;border-bottom:2px solid var(--navy)}}
+.reveal h2{{font-size:34px;line-height:1.35;margin:0 0 30px}}
 .reveal h3{{font-size:24px;line-height:1.45;margin:0 0 10px}}
 .reveal p{{line-height:1.7}}
 .reveal a{{color:var(--link);text-decoration:underline;text-underline-offset:3px}}
@@ -315,7 +316,6 @@ def build_pptx():
                  size=15, bold=True, color=NAVY)
         text(slide, 0.7, 0.82, W - 1.4, 1.15, slide_data["title"],
              size=30, bold=True, color=NAVY, line_spacing=1.25)
-        rect(slide, 0.7, 1.78, W - 1.4, 0.03, NAVY)
         text(slide, 0.7, H - 0.48, 6, 0.35, "DIRI — Domain Integrity Research Initiative",
              size=11, color=SUB)
         text(slide, W - 2.2, H - 0.48, 1.5, 0.35, f"{index} / {total}",
