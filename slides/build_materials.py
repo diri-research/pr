@@ -129,32 +129,32 @@ body{{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu
 .reveal{{font-family:inherit;color:var(--ink);font-size:30px}}
 .reveal .slides section{{text-align:left;background:#fff;padding:44px 64px;box-sizing:border-box;height:660px}}
 .reveal h1,.reveal h2,.reveal h3{{font-family:inherit;color:var(--navy);text-transform:none;letter-spacing:0}}
-.reveal h1{{font-size:64px;line-height:1.3;margin:0 0 20px}}
-.reveal h2{{font-size:38px;line-height:1.35;margin:0 0 26px;padding-bottom:16px;border-bottom:2px solid var(--navy)}}
-.reveal h3{{font-size:26px;line-height:1.45;margin:0 0 10px}}
+.reveal h1{{font-size:58px;line-height:1.3;margin:0 0 20px}}
+.reveal h2{{font-size:34px;line-height:1.35;margin:0 0 26px;padding-bottom:16px;border-bottom:2px solid var(--navy)}}
+.reveal h3{{font-size:24px;line-height:1.45;margin:0 0 10px}}
 .reveal p{{line-height:1.7}}
 .reveal a{{color:var(--link);text-decoration:underline;text-underline-offset:3px}}
 .reveal a:focus-visible{{outline:3px solid #9a5b00;outline-offset:3px}}
 .kicker{{font-size:17px;font-weight:700;letter-spacing:.14em;color:var(--sub);margin:0 0 10px}}
-.lead{{font-size:26px;line-height:1.75;color:var(--sub);margin:22px 0 0}}
+.lead{{font-size:24px;line-height:1.75;color:var(--sub);margin:22px 0 0}}
 .cards{{display:grid;gap:28px 40px;width:100%}}
 .cards.cols-3{{grid-template-columns:repeat(3,1fr)}}
 .cards.cols-2{{grid-template-columns:repeat(2,1fr)}}
 .card{{border-top:2px solid var(--navy);padding:16px 2px 0}}
-.card p{{margin:0;font-size:22px;line-height:1.7;color:var(--sub)}}
+.card p{{margin:0;font-size:20px;line-height:1.7;color:var(--sub)}}
 .num{{font-size:30px;font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:8px}}
-.reveal ul.big{{font-size:30px;line-height:1.75;margin:0 0 0 1.2em}}
+.reveal ul.big{{font-size:27px;line-height:1.75;margin:0 0 0 1.2em}}
 .reveal ul.big li{{margin-bottom:.6em}}
-.reveal ul.check{{list-style:none;margin:0;padding:0;font-size:23px;line-height:1.65;color:var(--sub)}}
+.reveal ul.check{{list-style:none;margin:0;padding:0;font-size:21px;line-height:1.65;color:var(--sub)}}
 .reveal ul.check li{{padding-left:1.6em;position:relative;margin-bottom:.55em}}
 .reveal ul.check li::before{{content:"☐";position:absolute;left:0;color:var(--navy);font-weight:800}}
-.reveal ul.check.big{{font-size:27px;color:var(--ink)}}
-.note-box{{margin-top:24px;padding:2px 0 2px 18px;font-size:21px;line-height:1.65;border-left:3px solid var(--line);color:var(--sub)}}
+.reveal ul.check.big{{font-size:25px;color:var(--ink)}}
+.note-box{{margin-top:24px;padding:2px 0 2px 18px;font-size:19px;line-height:1.65;border-left:3px solid var(--line);color:var(--sub)}}
 .note-trainer{{border-left-color:#5b9a72}}
 .note-trainer strong{{color:var(--ok)}}
 .note-warn{{border-left-color:#c79a3b}}
-.reveal table{{border-collapse:collapse;width:100%;font-size:20px;line-height:1.45;margin:0}}
-.reveal th,.reveal td{{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}}
+.reveal table{{border-collapse:collapse;width:100%;font-size:18px;line-height:1.45;margin:0}}
+.reveal th,.reveal td{{border-bottom:1px solid var(--line);padding:7px 12px 7px 0;text-align:left;vertical-align:top}}
 .reveal thead th{{color:var(--navy);border-bottom:2px solid var(--navy)}}
 .reveal tbody th{{color:var(--navy);white-space:nowrap;padding-right:20px}}
 .reveal .slides section.cover{{background:var(--navy);color:#fff;display:flex;align-items:center}}
@@ -306,7 +306,7 @@ def build_pptx():
             runs.append((slide_data["note_label"],
                          {"bold": True, "color": OK if kind == "trainer" else INK}))
         runs.append((slide_data["note"], {}))
-        text(slide, 1.05, y + 0.12, W - 2.05, h - 0.2, [runs], size=15 if long_note else 16.5, color=SUB,
+        text(slide, 1.05, y + 0.12, W - 2.05, h - 0.2, [runs], size=14 if long_note else 15, color=SUB,
              line_spacing=1.4, anchor=MSO_ANCHOR.MIDDLE)
 
     def header(slide, slide_data, index, total):
@@ -314,7 +314,7 @@ def build_pptx():
             text(slide, 0.7, 0.38, 10, 0.45, slide_data["kicker"],
                  size=15, bold=True, color=NAVY)
         text(slide, 0.7, 0.82, W - 1.4, 1.15, slide_data["title"],
-             size=33, bold=True, color=NAVY, line_spacing=1.25)
+             size=30, bold=True, color=NAVY, line_spacing=1.25)
         rect(slide, 0.7, 1.78, W - 1.4, 0.03, NAVY)
         text(slide, 0.7, H - 0.48, 6, 0.35, "DIRI — Domain Integrity Research Initiative",
              size=11, color=SUB)
@@ -340,16 +340,16 @@ def build_pptx():
                      size=num_size, bold=True, color=NAVY)
                 ty += 0.46 if dense else 0.68
             text(slide, x, ty, cw, 0.55, card["title"],
-                 size=18 if dense else 20, bold=True, color=NAVY, line_spacing=1.3)
+                 size=16.5 if dense else 18, bold=True, color=NAVY, line_spacing=1.3)
             ty += (0.5 if dense else 0.58) if len(card["title"]) <= 16 else 0.95
             if card.get("items"):
                 paras = [[("☐ ", {"color": NAVY, "bold": True}), (item, {})]
                          for item in card["items"]]
                 text(slide, x, ty, cw - 0.05, y + ch - ty - 0.15, paras,
-                     size=16.5, color=SUB, line_spacing=1.4, space_after=8)
+                     size=15, color=SUB, line_spacing=1.4, space_after=8)
             else:
                 text(slide, x, ty, cw, y + ch - ty - 0.15,
-                     card["text"], size=15.5 if len(items) == 4 else 17, color=SUB, line_spacing=1.45)
+                     card["text"], size=14.5 if len(items) == 4 else 15.5, color=SUB, line_spacing=1.45)
 
     total = len(DATA["slides"])
     for index, slide_data in enumerate(DATA["slides"], 1):
@@ -362,9 +362,9 @@ def build_pptx():
             text(slide, 0.9, 1.42, W - 1.8, 0.45, "Domain Integrity Research Initiative",
                  size=14, color="C9DCF2")
             text(slide, 0.9, 2.35, W - 1.8, 1.9, "失効ドメイン転用と\nリンク管理",
-                 size=46, bold=True, color=WHITE, line_spacing=1.3)
+                 size=42, bold=True, color=WHITE, line_spacing=1.3)
             text(slide, 0.9, 4.5, W - 2.6, 1.1, slide_data["lead"],
-                 size=20, color="EEF4FC", line_spacing=1.6)
+                 size=18, color="EEF4FC", line_spacing=1.6)
             note = slide_data["note"] + f"\n{DATA['guide_url']}"
             text(slide, 0.9, 5.85, W - 2.6, 1.4, note,
                  size=12.5, color="C9DCF2", line_spacing=1.55)
@@ -389,7 +389,7 @@ def build_pptx():
                 else:
                     paras.append([("・", {"color": NAVY, "bold": True}), (item, {})])
             text(slide, 1.0, 2.1, W - 2.0, 3.6, paras,
-                 size=21 if slide_data.get("checklist") else 24,
+                 size=19.5 if slide_data.get("checklist") else 22,
                  line_spacing=1.45, space_after=13)
         elif kind == "table":
             table_data = slide_data["table"]
@@ -418,7 +418,7 @@ def build_pptx():
                     p.line_spacing = 1.22
                     run = p.add_run()
                     run.text = value
-                    set_font(run, 14, bold=(r == 0 or c == 0),
+                    set_font(run, 13, bold=(r == 0 or c == 0),
                              color=NAVY if (r == 0 or c == 0) else INK)
         note_box(slide, slide_data)
 
