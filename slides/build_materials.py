@@ -168,24 +168,13 @@ body{{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu
 .cover .lead{{color:#eef4fc;margin:0}}
 .cover-note{{font-size:19px;line-height:1.7;color:#c9dcf2;margin:26px 0 0}}
 .cover-note a{{color:#fff}}
-.deck-nav{{position:fixed;top:14px;left:14px;z-index:60;display:flex;gap:8px;flex-wrap:wrap}}
-.deck-nav a{{background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;color:var(--navy);text-decoration:none;box-shadow:0 4px 14px rgba(11,36,71,.12)}}
-.deck-nav a:hover{{text-decoration:underline;text-underline-offset:3px}}
-.deck-nav a:focus-visible{{outline:3px solid #9a5b00;outline-offset:3px}}
 .reveal .slide-number{{background:rgba(11,36,71,.85);font-size:15px}}
 html.no-reveal body{{overflow:auto}}
 html.no-reveal .reveal .slides{{position:static;width:auto;height:auto;transform:none!important}}
 html.no-reveal .reveal .slides section{{position:static;display:block!important;width:min(1180px,94vw);height:auto;margin:24px auto;opacity:1!important;visibility:visible!important;transform:none!important}}
-@media print{{.deck-nav{{display:none}}}}
 </style>
 </head>
 <body>
-<nav class="deck-nav" aria-label="サイトナビゲーション">
-<a href="../">← DIRIサイトへ戻る</a>
-<a href="../guide/">解説ページ</a>
-<a href="../resources/">関連資料</a>
-<a href="https://diri-research.github.io/report/">注意情報</a>
-</nav>
 <div class="reveal">
 <div class="slides">
 {sections}

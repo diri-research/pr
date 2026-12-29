@@ -189,16 +189,9 @@
     }
     .card-icon svg { width: 1.55rem; height: 1.55rem; }
 
-    a.card-link {
-      display: flex; flex-direction: column; color: var(--ink); text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    }
-    a.card-link:hover {
-      background: #ffffff; border-color: var(--accent);
-      box-shadow: 0 0.7rem 2rem rgba(11, 36, 71, 0.16); transform: translateY(-3px);
-    }
+    .card-link { display: flex; flex-direction: column; }
     .card-link .card-cta {
-      margin-top: auto; padding-top: 1rem;
+      margin-top: auto; padding-top: 1rem; align-self: flex-start;
       color: var(--link); font-weight: 800; text-decoration: underline; text-underline-offset: 0.2em;
     }
     .card-tag {
@@ -276,8 +269,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .button, a.card-link { transition: none; }
-      a.card-link:hover { transform: none; }
+      .button { transition: none; }
     }
     @media print {
       .site-header, .hero-actions, .footer-nav { display: none; }
@@ -434,24 +426,24 @@
           <h2>あなたの立場から読む</h2>
           <p class="section-lead">必要な対策は、立場によって変わります。近いものを選んで、解説ページの該当箇所から読めます。</p>
           <div class="card-grid">
-            <a class="card card-link" href="guide/#actions-owner">
+            <div class="card card-link">
               <span class="card-tag">ドメインを持つ側</span>
               <h3>廃止・移行の前に、確認したいこと</h3>
               <p>使ったドメインを手放すときの注意点と、保持・周知の考え方をまとめています。</p>
-              <span class="card-cta">ドメインを持つ側の対策を読む →</span>
-            </a>
-            <a class="card card-link" href="guide/#actions-linker">
+              <a class="card-cta" href="guide/#actions-owner">ドメインを持つ側の対策を読む →</a>
+          </div>
+            <div class="card card-link">
               <span class="card-tag">リンクを張る側</span>
               <h3>古い外部リンクを、点検する</h3>
               <p>定期点検や、一定期間が過ぎたリンクの無効化など、リンク元の備えを紹介しています。</p>
-              <span class="card-cta">リンクを張る側の対策を読む →</span>
-            </a>
-            <a class="card card-link" href="guide/#response">
+              <a class="card-cta" href="guide/#actions-linker">リンクを張る側の対策を読む →</a>
+          </div>
+            <div class="card card-link">
               <span class="card-tag">見つけた・困っている</span>
               <h3>まず「止血・記録・使い分け」</h3>
               <p>転用に気づいたときの初動と、相談・報告・停止依頼の窓口の使い分けを案内しています。</p>
-              <span class="card-cta">見つけたときの対応を読む →</span>
-            </a>
+              <a class="card-cta" href="guide/#response">見つけたときの対応を読む →</a>
+          </div>
           </div>
         </div>
       </section>
@@ -490,24 +482,24 @@
         <h2>注意情報と資料</h2>
         <p class="section-lead">事例を確認したい、仕組みを詳しく知りたい、研修で使いたい——目的に合わせて選べます。</p>
         <div class="card-grid">
-          <a class="card card-link" href="https://diri-research.github.io/report/">
+          <div class="card card-link">
             <span class="card-tag">事例</span>
             <h3>失効ドメインに関する注意情報</h3>
             <p>害が大きく報告可と判断した事例について、調査で確認したドメインとその状況を掲載しています。</p>
-            <span class="card-cta">注意情報を見る →</span>
-          </a>
-          <a class="card card-link" href="guide/">
+            <a class="card-cta" href="https://diri-research.github.io/report/">注意情報を見る →</a>
+          </div>
+          <div class="card card-link">
             <span class="card-tag">詳しく読む</span>
             <h3>解説 — 失効ドメイン転用とリンクの安全</h3>
             <p>仕組み、トラブル、相談先、法的手段の限界、先行事例、立場別の対策を、出典とともにまとめています。</p>
-            <span class="card-cta">解説ページを読む →</span>
-          </a>
-          <a class="card card-link" href="slides/" target="_blank" rel="noopener">
+            <a class="card-cta" href="guide/">解説ページを読む →</a>
+          </div>
+          <div class="card card-link">
             <span class="card-tag">研修・共有</span>
             <h3>スライド — 失効ドメイン転用とリンク管理</h3>
             <p>要点・チェックリスト・自組織点検の演習で構成しています。詳しい数値や出典は解説ページへ。</p>
-            <span class="card-cta">スライドを開く（新しいウィンドウ）→</span>
-          </a>
+            <a class="card-cta" href="slides/" target="_blank" rel="noopener">スライドを開く（新しいウィンドウ）→</a>
+          </div>
         </div>
       </div>
     </section>
