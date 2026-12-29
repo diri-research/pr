@@ -1,0 +1,52 @@
+name: Build slide materials
+
+# Regenerates the HTML deck, PowerPoint and PDF from slides/slides.json
+# (single source) and commits the generated files back to main, so that
+# GitHub Pages can serve all three formats.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "slides/slides.json"
+      - "slides/build_materials.py"
+      - ".github/workflows/build-slide-materials.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-slide-materials
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install python-pptx
+        run: pip install "python-pptx==1.0.2"
+      - name: Generate HTML deck and PowerPoint
+        run: python3 slides/build_materials.py
+      - name: Convert PowerPoint to PDF
+        run: |
+          if ! command -v soffice >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends libreoffice-impress fonts-noto-cjk
+          fi
+          soffice --headless --convert-to pdf --outdir slides slides/diri-slides.pptx
+          ls -l slides/index.html slides/diri-slides.pptx slides/diri-slides.pdf
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add slides/index.html slides/diri-slides.pptx slides/diri-slides.pdf
+          if git diff --cached --quiet; then
+            echo "No changes to generated files."
+          else
+            git commit -m "Regenerate slide materials (HTML/PDF/PowerPoint)"
+            git push
+          fi
