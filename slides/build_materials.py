@@ -316,7 +316,7 @@ def build_pptx():
         lines = max(1, math.ceil(total_len / chars_per_line))
         font_pt = 14 if long_note else 15
         bar_h = lines * font_pt * 1.4 / 72 + 0.08
-        rect(slide, 0.7, y + (h - bar_h) / 2, 0.045, bar_h, bar)
+        rect(slide, 0.7, y + (h - bar_h) / 2 + 0.07, 0.045, bar_h, bar)  # optical centre vs text glyphs
         runs = []
         if slide_data.get("note_label"):
             runs.append((slide_data["note_label"],
