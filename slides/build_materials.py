@@ -11,6 +11,7 @@ Edit slides.json, then run:  python3 build_materials.py
 The GitHub Actions workflow regenerates and commits all three formats.
 """
 import html
+import math
 import json
 import pathlib
 
@@ -310,7 +311,12 @@ def build_pptx():
             y, h = 5.82, 1.18
         kind = slide_data.get("note_kind", "plain")
         bar = {"trainer": "5B9A72", "warn": "C79A3B"}.get(kind, LINE)
-        rect(slide, 0.7, y + 0.06, 0.045, h - 0.12, bar)
+        total_len = len(slide_data.get("note_label", "")) + len(slide_data["note"])
+        chars_per_line = 58 if long_note else 54
+        lines = max(1, math.ceil(total_len / chars_per_line))
+        font_pt = 14 if long_note else 15
+        bar_h = lines * font_pt * 1.4 / 72 + 0.08
+        rect(slide, 0.7, y + (h - bar_h) / 2, 0.045, bar_h, bar)
         runs = []
         if slide_data.get("note_label"):
             runs.append((slide_data["note_label"],
